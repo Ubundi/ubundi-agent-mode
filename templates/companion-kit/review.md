@@ -10,6 +10,7 @@ An answer using this companion should:
 - use objections before confident recommendations;
 - apply to the reader's role or available context when asked;
 - separate direct takeaways from proposed shared-context updates.
+- return a better, more source-aware answer than the human artifact alone would produce.
 
 ## Update Boundaries
 
@@ -22,6 +23,7 @@ An answer using this companion should:
 
 - [ ] Core claim is explicit.
 - [ ] Read-first path is clear.
+- [ ] First-run instructions do not require reading every source before the reader has a question.
 - [ ] Source/freshness map exists.
 - [ ] Understand, evidence, apply, and object prompts exist.
 - [ ] Objections and open questions exist.

@@ -1,9 +1,11 @@
 # Workflows
 
+Use this file to turn the artifact into practical human-agent work. Workflows should show the frame the human owns, the execution the agent can perform, the review loop, and what gets saved for next time.
+
 ## Workflow Map
 
-| Workflow | Who uses it | Input | Output | Review gate |
-|---|---|---|---|---|
+| Workflow | Human frame | Agent execution | Output | Review gate | Reusable artifact |
+|---|---|---|---|---|---|
 
 ## Apply To My Work
 
@@ -18,7 +20,25 @@ When asked to apply this artifact:
 ## Example Workflow
 
 - Trigger:
-- Read first:
+- Human frame:
+- Agent execution:
 - Agent output:
 - Human review:
-- Shared update, if approved:
+- Reusable artifact:
+- Shared context update, if approved:
+
+## Workflow Prompt
+
+```text
+Use this companion to audit my work.
+
+First inspect any available non-sensitive context about how I actually work: project folders, docs, issue lists, pull requests, meeting notes, calendars, local instructions, or other connected tools.
+
+Then return:
+1. the strongest workflow opportunity;
+2. the human frame;
+3. the agent execution step;
+4. the review loop;
+5. the reusable artifact we should create;
+6. what we should avoid because it is generic, risky, stale, or not worth the coordination cost.
+```

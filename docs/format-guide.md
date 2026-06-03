@@ -60,12 +60,14 @@ repo-name-agent-mode/
 
 - what human artifact this repo supports;
 - who the intended readers and agents are;
-- what files to read first;
-- what files to read only for deeper evidence work;
+- what small set of files to read first;
+- what files to read only for deeper evidence, citation, freshness, or review work;
 - a copy-paste setup prompt;
 - the first response the reader's agent should return.
 
 Use `agent-instructions.md` unless the repo itself is intentionally an agent-facing companion surface. Use `AGENTS.md` when it helps agents operate inside the companion repo, but do not confuse it with coding-agent instructions for implementation repos.
+
+The first-run path should usually mirror Every's bounded companion route: README, agent instructions, claims, starter prompts, objection prompts, and workflow examples. Source maps and deeper source folders should stay available without becoming the first response.
 
 ### GitHub Setup Prompt
 

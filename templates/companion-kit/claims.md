@@ -1,11 +1,24 @@
 # Claims
 
+Use this file when the reader asks what the artifact claims, decides, explains, or wants to inspect the evidence. Keep the list short enough that the reader can choose where to go deeper.
+
 ## Core Claim
 
 ## Claim Map
 
 | Claim | Best evidence | Open question | Where to inspect |
 |---|---|---|---|
+
+## Claim Template
+
+### Claim: [short label]
+
+[Plain-language claim.]
+
+- **Best evidence:**
+- **Strongest unresolved question:**
+- **Where to look:**
+- **Overclaim boundary:**
 
 ## Overclaim Boundaries
 

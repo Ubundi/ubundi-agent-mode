@@ -75,9 +75,9 @@ artifact-agent-mode/
 The README should include a copy-paste setup prompt that tells the reader's agent:
 
 - which human artifact this companion serves;
-- which files to read first;
+- which small set of files to read first;
 - not to answer from the human artifact alone;
-- when to read deeper source material;
+- to read source maps or deeper source material only when the reader asks for evidence, citations, freshness, or source work;
 - when to inspect the reader's available workspace before interviewing them;
 - what first response to return.
 
@@ -181,6 +181,7 @@ Before treating a document as Agent Mode ready, check:
 - Can a reader's agent identify the core claim or decision in under a minute?
 - Does it name the source basis and freshness boundary?
 - Does it tell the agent what to read first and what to read only for deeper evidence?
+- Does the first-run path avoid forcing the agent to read all sources before the reader has a concrete question?
 - Does it include understand, evidence, apply, and object prompts?
 - Does it name privacy, customer, commercial, or approval boundaries?
 - Would the agent produce better context than if it only saw the human artifact?

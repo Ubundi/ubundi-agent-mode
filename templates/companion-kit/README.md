@@ -8,15 +8,30 @@ This companion kit helps a reader's agent understand, inspect, apply, and challe
 
 ## Read First
 
+Start with only these files:
+
 1. [agent-instructions.md](agent-instructions.md)
 2. [claims.md](claims.md)
-3. [sources.md](sources.md)
-4. [prompts/starter-prompts.md](prompts/starter-prompts.md)
-5. [prompts/objections-and-responses.md](prompts/objections-and-responses.md)
-6. [workflows.md](workflows.md)
-7. [review.md](review.md)
+3. [prompts/starter-prompts.md](prompts/starter-prompts.md)
+4. [prompts/objections-and-responses.md](prompts/objections-and-responses.md)
+5. [workflows.md](workflows.md)
+
+Use [sources.md](sources.md) only when the reader asks for evidence, citations, freshness, or source work.
+Use [review.md](review.md) before publishing, updating shared context, or calling this companion Agent Mode ready.
 
 Read deeper source material only when the task calls for evidence work.
+
+## Start Here
+
+| I want to... | Use this |
+|---|---|
+| Give my agent operating instructions | [agent-instructions.md](agent-instructions.md) |
+| Understand the core claims | [claims.md](claims.md) |
+| Copy starter prompts | [prompts/starter-prompts.md](prompts/starter-prompts.md) |
+| Work through objections | [prompts/objections-and-responses.md](prompts/objections-and-responses.md) |
+| Apply the artifact to a workflow | [workflows.md](workflows.md) |
+| Inspect sources and freshness | [sources.md](sources.md) |
+| Check readiness before publishing | [review.md](review.md) |
 
 ## Copy Setup Prompt
 
@@ -26,24 +41,34 @@ You are helping me read and use [artifact name].
 Use this Agent Mode companion as your source of operating context:
 [companion URL or repo]
 
-Read first:
+If you can access the companion repo, folder, or document set directly, open it first. Start with only these files:
 - README.md
 - agent-instructions.md
 - claims.md
-- sources.md
 - prompts/starter-prompts.md
 - prompts/objections-and-responses.md
 - workflows.md
-- review.md
 
-Do not answer from the human artifact alone. Use the companion to understand the claims, source basis, objections, workflows, and review boundaries. Read deeper sources only when my question requires evidence work.
+Do not answer from the human artifact alone. Use the companion to understand the claims, objections, workflow examples, and review boundaries.
+
+Read sources.md or deeper source material only when I ask for evidence, citations, freshness, or source work. Use review.md before publishing, updating shared context, or calling the artifact Agent Mode ready.
 
 Start by giving me:
 1. the cleanest version of the core claim;
 2. what matters most for my role or current work, if you have enough context;
-3. what is fresh, stale, missing, or approval-gated;
+3. one useful caveat, uncertainty, or approval boundary;
 4. one prompt I should run next.
+
+If you cannot access the companion directly, tell me the smallest set of files I should paste before you continue.
 ```
+
+## What This Companion Answers
+
+This companion should answer three practical questions:
+
+1. What is the argument, decision, or context?
+2. What should the agent inspect if the reader wants evidence or source work?
+3. What should the reader or agent do with it?
 
 ## What This Is Not
 
