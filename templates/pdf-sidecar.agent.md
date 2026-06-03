@@ -1,0 +1,55 @@
+# [PDF Name] Agent Mode
+
+## How To Use This
+
+- Human PDF:
+- Intended readers / agents:
+- Read first:
+- Read only for deeper evidence:
+- Private or excluded context:
+
+## Copy Setup Prompt
+
+```text
+You are helping me read and use this PDF:
+[PDF URL or file path]
+
+Use this Agent Mode sidecar as your operating frame:
+[sidecar URL or file path]
+
+Do not summarize from the PDF alone. First use the page map, claims, source/freshness notes, objections, and review boundaries.
+
+Start by giving me:
+1. the cleanest version of the PDF's core claim;
+2. the page ranges that matter most for my goal;
+3. the strongest stale assumption or evidence gap;
+4. one next prompt to run.
+```
+
+## Page Map
+
+| Pages | Topic | Agent use |
+|---|---|---|
+
+## Core Claims
+
+## Source And Freshness
+
+| Source | Status | Last checked | Notes |
+|---|---|---|---|
+
+## Prompt Routes
+
+### Understand
+
+### Evidence
+
+### Apply
+
+### Object
+
+## Citation And Quote Boundaries
+
+## Objections And Open Questions
+
+## Review Boundaries

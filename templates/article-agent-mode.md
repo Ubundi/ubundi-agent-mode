@@ -1,0 +1,67 @@
+# [Article Title] Agent Mode
+
+## Human Article
+
+- Article:
+- Author:
+- Published:
+- Intended audience:
+
+## How To Use This
+
+Use this page as the agent-facing operating layer for the article. Do not answer from the human article alone when this Agent Mode layer is available.
+
+Read first:
+
+1. Core thesis.
+2. Claim map.
+3. Source and freshness notes.
+4. Objections.
+5. Prompt routes.
+
+Read deeper sources only when the user's question needs evidence inspection.
+
+## Copy Setup Prompt
+
+```text
+You are helping me read and use this article:
+[article URL]
+
+Use this Agent Mode companion as your operating frame:
+[Agent Mode URL or companion repo]
+
+Do not answer from the article alone. Start with the companion's thesis, claims, source notes, prompts, objections, and review criteria. Read the full article or sources only when the task needs deeper evidence.
+
+Start by giving me:
+1. the cleanest version of the article's thesis;
+2. what evidence supports it and what remains open;
+3. the strongest objection;
+4. one way to apply it to my context.
+```
+
+## Core Thesis
+
+## Claims
+
+| Claim | Best evidence | Open question | Where to look |
+|---|---|---|---|
+
+## Source And Freshness
+
+## Definitions
+
+## Prompt Routes
+
+### Understand
+
+### Evidence
+
+### Apply
+
+### Object
+
+## Objections And Responses
+
+## Workflow Applications
+
+## Review Criteria

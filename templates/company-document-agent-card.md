@@ -1,0 +1,33 @@
+# Company Document Agent Card
+
+Paste this into a company document when the doc should be quickly usable by a reader's agent.
+
+```markdown
+## Agent Card
+
+**Core point:**
+
+**Why it matters now:**
+
+**Decision / ask:**
+
+**Changed context:**
+
+**Affected people / workflows:**
+
+**Sources / freshness:**
+
+**What an agent should do first:**
+
+**Prompts to run:**
+1. Summarize this for my role and current priorities.
+2. What decisions, tasks, docs, or handoffs should change?
+3. What source is missing, stale, or approval-gated?
+4. What is the strongest objection or risk?
+5. Draft the smallest shared-context update this implies, but mark it as proposed until approved.
+
+**Boundaries:**
+- Do not treat this as approval to update shared company context unless the responsible human says so.
+- Do not carry private notes, customer-sensitive details, or commercial details outside their approved boundary.
+- If the document conflicts with a newer source, say so before answering.
+```

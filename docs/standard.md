@@ -1,0 +1,203 @@
+# Ubundi Agent Mode Standard
+
+## Bottom Line
+
+Ubundi Agent Mode is a standard for making important information surfaces context-readable to agents while keeping them useful to humans.
+
+The document, article, source pack, project page, docs folder, or information repo stays human-readable first: clear prose, context, decisions, sources, owners, and next actions. Agent Mode adds a small operating layer so a reader's agent can understand what the surface is for, which sources matter, which prompts to run, what review loop applies, and what must not be updated or shared without approval.
+
+The goal is not to make humans write for agents. The goal is to make valuable human context easier for agents to retrieve, apply, stress-test, and compound.
+
+## Core Distinction
+
+There are two different meanings of "agent-readable." Ubundi Agent Mode is mainly about the second one.
+
+| Type | Job | Typical Surface |
+|---|---|---|
+| Coding-agent-readable | Helps Codex, Claude, or another coding agent safely change the repo. | `AGENTS.md`, `CLAUDE.md`, exact commands, architecture notes, tests, branch rules. |
+| Context-agent-readable | Helps a reader's agent extract, verify, apply, and question the context in a document, article, source pack, project page, docs folder, or informational GitHub repo. | Agent Card, `*.agent.md` sidecar, companion workflow kit, claim map, source/freshness map, prompt routes. |
+
+Both matter, but they are not the same product. A repo can be coding-agent-readable while still being weak as context for an employee's agent, a customer's agent, or a public reader's agent.
+
+`AGENTS.md` tells agents how to work in a repo. Agent Mode tells agents how to work with the meaning of an information surface.
+
+## Scope Boundary
+
+Use Ubundi Agent Mode only for surfaces whose job is to carry context.
+
+Good targets:
+
+- companion repos for articles or public explanations;
+- docs-only repos;
+- `docs/` folders, source packs, READMEs, project pages, and research notes inside implementation repos;
+- public/internal pages that explain a product, thesis, system, workflow, or decision;
+- PDFs, company documents, work papers, onboarding docs, and decision memos.
+
+Do not treat a whole implementation repo as Agent Mode just because agents can code in it. For implementation repos, keep coding-agent instructions in `AGENTS.md` / `CLAUDE.md`, and apply Agent Mode only to the informational docs that a reader's agent should be able to understand.
+
+## Source Basis
+
+Every's `After Automation` companion repo is the model to adapt, not copy wholesale. It gives the reader's agent:
+
+- a short README explaining purpose, setup prompt, and start-here router;
+- agent instructions for how to work with the material;
+- a short claim map with evidence, unresolved questions, and where to look next;
+- starter prompts for understanding, evidence inspection, and workflow application;
+- objection prompts that steelman the counterargument before applying the idea;
+- case studies or workflows that turn the argument into practical patterns;
+- public source notes for deeper inspection;
+- a boundary between the companion kit and the full essay/source material.
+
+The companion repo answers three practical questions:
+
+1. What is the argument?
+2. What should the agent inspect?
+3. What should the reader do with it?
+
+That is the pattern to preserve for Ubundi. Agent Mode should not be a markdown mirror of the human artifact. It should be a context interface that routes the reader's agent toward the right claim, evidence, objection, workflow, and review loop.
+
+## Every-Shaped Companion Kit
+
+When a Ubundi artifact deserves Level 3 treatment, use an Every-shaped companion kit:
+
+```text
+artifact-agent-mode/
+  README.md
+  agent-instructions.md
+  claims.md
+  prompts/starter-prompts.md
+  prompts/objections-and-responses.md
+  workflows.md or case-studies/workflows.md
+  sources.md or sources/public-sources.md
+  review.md
+```
+
+The README should include a copy-paste setup prompt that tells the reader's agent:
+
+- which human artifact this companion serves;
+- which files to read first;
+- not to answer from the human artifact alone;
+- when to read deeper source material;
+- when to inspect the reader's available workspace before interviewing them;
+- what first response to return.
+
+For implementation repos, use this shape instead:
+
+```text
+repo/
+  AGENTS.md
+  CLAUDE.md
+  docs/
+    INDEX.md
+    meta/
+      agent-mode/
+        README.md
+        claims.md
+        sources.md
+        prompts/
+          starter-prompts.md
+          objections-and-responses.md
+        review.md
+  web/
+    agent-mode.html
+```
+
+The root `AGENTS.md` stays the coding and editing contract. It can point to `docs/meta/agent-mode/README.md` for context-reading work, but it should not carry the whole prompt kit.
+
+If the repo has a frontend, docs site, or field guide, Agent Mode should also be discoverable from the human UI. Add a minimal persistent `Agent` affordance to the shared shell: a small sticky/floating button or navbar item with an agent icon, accessible label, and link to the Agent Mode page. It should feel quiet, always reachable while reading, and not like a marketing CTA.
+
+## When To Use It
+
+Use Ubundi Agent Mode for information surfaces that future humans or agents will need to understand, reuse, or act on.
+
+Good candidates:
+
+- public or internal Ubundi articles where a reader may ask their own agent to understand, challenge, or apply the piece;
+- First Motive strategy, architecture, data-engine, source-pack, and project-status docs;
+- company-agent current-state summaries, route packets, decision surfaces, and context-pack updates;
+- research briefs, evidence audits, vendor/source triage, and technical synthesis;
+- reports, work papers, deck prep, docs, and artifact handbacks;
+- long-form leadership updates, team updates, postmortems, and decision memos;
+- onboarding docs, runbooks, recurring workflow guides, and internal website pages;
+- GitHub repos or folders meant primarily to carry context.
+
+Skip it for:
+
+- throwaway Slack replies;
+- private notes that should not become shared operating context;
+- raw captures that have not been reviewed;
+- sensitive commercial/customer material that cannot safely be summarized for agents;
+- docs where the next action is obvious and no repeated retrieval is expected.
+
+## Weight Classes
+
+| Level | Use For | Surface | Required Pieces |
+|---|---|---|---|
+| Level 1: Agent Card | Ordinary important updates and docs. | Inline `## Agent Card` section. | Core point, why it matters, changed context, affected workflows/owners, prompts, boundaries. |
+| Level 2: Sidecar | Reusable or higher-stakes docs where the human doc should stay clean. | `document-name.agent.md`. | Agent Card plus claims, source/freshness map, role prompts, review criteria, context-delta rules. |
+| Level 3: Companion Workflow Kit | Strategy shifts, source packs, onboarding, product docs, public articles, or workflows reused across roles. | `README.md`, `agent-instructions.md`, `claims.md`, `prompts/`, `workflows.md`, `sources.md`, `review.md`. | Setup prompt, start-here router, claim map, source notes, objections, workflow examples, review and approval gates. |
+| Level 4: Skill / Runbook | Repeatable agent behavior derived from informational context. | `SKILL.md`, repo `AGENTS.md`, or live agent workspace guidance. | Use skill-writing guidance first; keep always-loaded files lean and put procedures in skills/runbooks. |
+
+Default to Level 1. Promote only when repeated use justifies the extra surface.
+
+## Standard Prompt Routes
+
+Each Agent Mode surface should support at least these four routes:
+
+| Route | Human Question | Agent Job |
+|---|---|---|
+| Understand | What is the cleanest version of this? | Extract claims, decisions, affected owners, and current implications. |
+| Evidence | What supports this, and what is uncertain? | Check source links, freshness, confidence, missing evidence, and strongest unresolved question. |
+| Apply | What should change in my work? | Produce role-specific tasks, doc updates, context deltas, and workflow changes. |
+| Object | What might be wrong or risky? | Steelman objections, name failure modes, and propose review/eval criteria. |
+
+For Ubundi, add role-specific routes when useful:
+
+- Executive mode: decision needed, risks, current status, options, and next action.
+- Operator mode: workflows, owners, checklists, and handoffs that should change.
+- Research mode: claims to verify, source gaps, confidence, and follow-up sources.
+- Work mode: artifact to create, destination surface, acceptance criteria, verification.
+- Personal-agent mode: what changes for the owner's private tasks/context, with no outward sharing unless approved.
+
+## Agent Use Rule
+
+When an agent reads an Ubundi long-form update, work paper, source pack, project note, or company document:
+
+1. Read the human document first.
+2. Look for an inline `## Agent Card`.
+3. If there is no card, look for a linked `*.agent.md` sidecar, `docs/agent-mode.md`, `agent-instructions.md`, or companion workflow kit.
+4. If a companion kit exists, start with its read-first files before opening all source material.
+5. Use the Agent Mode layer as the operating frame, not as a replacement for the source.
+6. Check source freshness and boundaries before making current-state claims.
+7. Produce role-specific output.
+8. Treat shared context updates as proposals until the responsible human or context owner approves them.
+
+If no Agent Mode layer exists and the doc is important, suggest the smallest useful Agent Card rather than inventing a heavy companion repo.
+
+## Review Standard
+
+Before treating a document as Agent Mode ready, check:
+
+- Can a reader's agent identify the core claim or decision in under a minute?
+- Does it name the source basis and freshness boundary?
+- Does it tell the agent what to read first and what to read only for deeper evidence?
+- Does it include understand, evidence, apply, and object prompts?
+- Does it name privacy, customer, commercial, or approval boundaries?
+- Would the agent produce better context than if it only saw the human artifact?
+- Is the Agent Mode layer smaller and more navigable than the full artifact?
+- In implementation repos, does root `AGENTS.md` stay separate from the context layer?
+- If there is a frontend or docs site, is Agent Mode visible from normal reading pages?
+
+## Failure Modes
+
+Avoid:
+
+- treating `AGENTS.md` repo-readiness as the whole of Agent Mode;
+- copying the whole human artifact into the agent layer;
+- hiding Agent Mode in deep folders with no setup prompt;
+- making every note a Level 3 companion kit;
+- removing uncertainty to make the artifact sound smoother;
+- letting public-facing Agent Mode leak private company context;
+- calling generic summaries "Agent Mode."
+
+The value is changed action, better review, and context that compounds.
