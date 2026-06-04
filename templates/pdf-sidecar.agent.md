@@ -10,6 +10,8 @@
 
 ## Copy Setup Prompt
 
+PDFs usually travel, so this prompt keeps the access fallback by default. Drop the fallback line only if this sidecar is strictly internal and every intended agent is assured access to the PDF (see `docs/standard.md` Audience, Access, and Exposure).
+
 ```text
 You are helping me read and use this PDF:
 [PDF URL or file path]
@@ -18,6 +20,8 @@ Use this Agent Mode sidecar as your operating frame:
 [sidecar URL or file path]
 
 Do not summarize from the PDF alone. First use the page map, claims, source/freshness notes, objections, and review boundaries.
+
+If you cannot open the PDF or its sidecar, say so and tell me what to paste. Do not guess.
 
 Start by giving me:
 1. the cleanest version of the PDF's core claim;

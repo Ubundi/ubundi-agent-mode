@@ -87,6 +87,8 @@ Start by giving me:
 | [sources/](sources) | Source notes and attribution. |
 | [examples/](examples) | Applied patterns and the reference implementation pointer. |
 
+Most root-level files are not on the Start Here path on purpose. `claims.md`, `prompts/`, `review.md`, and `sources/` are this repo treated as its own Level 3 companion kit (the worked example of the shape you set up elsewhere). `index.html` and [DESIGN.MD](DESIGN.MD) are the Agent Mode site and its design contract — read DESIGN.MD before any frontend work. `REVIEW-2026-06-03-agent-mode-vs-every.md` is a point-in-time review note, not current guidance. For setting up Agent Mode on a new artifact, follow Start Here and the templates; reach for the rest only when dogfooding, building the site, or auditing.
+
 ## Reference Implementation
 
 An internal Ubundi implementation repo (First Motive) applies this standard end-to-end and is the canonical worked example. The templates here are the distilled, source-safe version of the patterns it proved — red-flags stop-rules, the source-class table, durable-vs-live routing, the persistent `Agent` affordance, and the canonical-source comment that keeps the markdown and web setup prompts in sync. See [examples/first-motive-pilot.md](examples/first-motive-pilot.md). The reference repo is internal: adapt its patterns, do not copy its private content.
