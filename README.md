@@ -6,6 +6,10 @@ The human artifact still matters: article, PDF, company document, source pack, p
 
 The goal is simple: a human should be able to give an artifact plus its Agent Mode layer to their own agent and get a better answer than if they pasted the human artifact alone.
 
+The spine underneath it all: **a human frames the problem, the agent executes against good context, an expert reviews, and the learning is saved so it compounds.** Agent Mode is the layer that makes that loop fast.
+
+This repo is built to travel: clone it, point an agent at it, and set up Agent Mode for your own surface in minutes. It also dogfoods its own standard — see [claims.md](claims.md), [prompts/](prompts), and [review.md](review.md) for the repo treated as its own Level 3 companion.
+
 ## Start Here
 
 Read these first:
@@ -68,8 +72,7 @@ Start by giving me:
 | [docs/standard.md](docs/standard.md) | Core principles, scope, weight classes, prompt routes, and guardrails. |
 | [docs/format-guide.md](docs/format-guide.md) | Exact shapes for GitHub repos, implementation repos, PDFs, company documents, and articles. |
 | [docs/every-pattern.md](docs/every-pattern.md) | What to learn from Every's `After Automation` Agent Mode pattern. |
-| [docs/rollout-guide.md](docs/rollout-guide.md) | How to introduce this across Ubundi repos and documents. |
-| [docs/ubundi-rollout-map.md](docs/ubundi-rollout-map.md) | Practical rollout map for Ubundi article, repo, docs, PDF, company document, and frontend surfaces. |
+| [docs/ubundi-rollout-map.md](docs/ubundi-rollout-map.md) | How and where to roll this out across Ubundi surfaces: priority order, first-pass steps, and per-surface map. |
 | [templates/agent-card.md](templates/agent-card.md) | Inline Agent Card template. |
 | [templates/sidecar.agent.md](templates/sidecar.agent.md) | Sidecar template for a clean human artifact. |
 | [templates/companion-kit/](templates/companion-kit) | Every-shaped companion repo/folder template. |
@@ -78,6 +81,7 @@ Start by giving me:
 | [templates/company-document-agent-card.md](templates/company-document-agent-card.md) | Company document Agent Card template. |
 | [templates/article-agent-mode.md](templates/article-agent-mode.md) | Article Agent Mode page template. |
 | [checklists/agent-mode-readiness.md](checklists/agent-mode-readiness.md) | Review checklist before calling something Agent Mode ready. |
+| [claims.md](claims.md), [prompts/](prompts), [review.md](review.md) | This repo dogfooded as its own Level 3 companion kit. |
 | [sources/](sources) | Source notes and attribution. |
 | [examples/](examples) | Applied patterns and the reference implementation pointer. |
 

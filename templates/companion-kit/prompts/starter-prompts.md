@@ -8,8 +8,10 @@ Use this Agent Mode companion as your operating frame. Give me the cleanest vers
 
 ## Evidence
 
+Run this as a turn-taking loop, not a one-shot audit — list first, let the reader pick, then audit. Do not front-load every source.
+
 ```text
-Choose the most important claim in this companion. Inspect the source map and tell me what supports it, what is stale or missing, and the strongest unresolved question.
+List the claims in this companion as a short numbered list, one line each. Stop and ask me which one to inspect. Once I pick, audit only that claim against the source map: what supports it, what is stale or missing, and the strongest unresolved question.
 ```
 
 ## Apply

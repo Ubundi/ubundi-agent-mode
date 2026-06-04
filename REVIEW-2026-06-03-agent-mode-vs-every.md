@@ -13,27 +13,29 @@ As a **standard and setup guide** it's strong, well-bounded, and a genuine gener
 
 ## Status re-check (2026-06-04)
 
-Findings re-verified against the current repo. The single most important finding is **still open**: the repo still does not dogfood itself. Two items resolved cleanly since the original review; the rest are open or partial.
+Findings re-verified against the current repo, then **all open/partial Part 1 items were fixed on 2026-06-04** (see the status column). The repo now dogfoods its own standard.
 
 | # | Finding | Status | Evidence in current repo |
 |---|---|---|---|
-| ★ | Repo doesn't apply the pattern to itself | **Open** | No root `claims.md` / `prompts/` / objections / `review.md` for the standard. `README.md:11-18` is still spec-style routing, not a companion kit. |
-| P1-1 | Concreteness deficit (empty skeletons) | **Partial (backport applied 2026-06-04)** | Templates are no longer bare: red-flags stop-rules, source-class table, durable-vs-live routing, "First Response Shape", and the canonical-source comment were ported in from First Motive. The standard now points at First Motive as the canonical reference (`README.md` → Reference Implementation; `examples/first-motive-pilot.md`). Remaining gap: per-artifact claim *content* is still author-supplied, and the repo still isn't a Level 3 companion of itself (the ★ item). |
-| P1-2 | Evidence loop (list → reader picks → audit) | **Open** | `templates/companion-kit/prompts/starter-prompts.md:11-13` still has the *agent* choose the claim; the reader-picks-then-audit turn-taking is not encoded. |
-| P1-3 | Lost conceptual spine | **Partial** | The spine is named in `docs/every-pattern.md:61` (describing Every), but not restored as Ubundi's own one-line anchor in `README.md` / `docs/standard.md:9`. |
-| P1-4 | Correct but dry | **Open** | Tone unchanged; reads as spec, not invitation. |
-| Priv | First Motive naming / leakage call | **Resolved** | `examples/first-motive-pilot.md` was genericized to a pattern doc — no D1/web-projection/architecture specifics remain, only the project name. New `docs/standard.md:38-46` "Audience, Access, and Exposure" + failure modes (`:213-217`) now govern this deliberately. |
-| Nit | Two overlapping rollout docs | **Open** | `docs/rollout-guide.md` and `docs/ubundi-rollout-map.md` both still carry priority order + impl-repo pattern + rollout list. |
-| Nit | Triple attribution | **Open** | `docs/every-pattern.md`, `sources/every-after-automation.md`, `sources/README.md` all still restate "inspired by Every, adapt-not-copy." |
-| Nit | Naming waffle (`agent-instructions.md` vs `AGENTS.md`) | **Open** | Still no single stated default + one exception. |
-| Nit | Dangling `INDEX.md` reference | **Partial** | `…/agent-mode/README.md:11` softened to a blank "Docs index:" line, but `templates/implementation-repo/web/agent-mode.html:37` still hard-references `docs/INDEX.md` with no stub in the template tree. |
-| Nit | No LICENSE / contribution norm | **Open** | No `LICENSE` file present; public setup prompt still implies travel. |
+| ★ | Repo doesn't apply the pattern to itself | **Resolved (2026-06-04)** | The repo is now a Level 3 companion of itself: root `claims.md`, `prompts/starter-prompts.md`, `prompts/objections-and-responses.md`, and `review.md` were added and wired into `README.md` (Start Here + Repo Map) and `AGENTS.md`. |
+| P1-1 | Concreteness deficit (empty skeletons) | **Resolved (2026-06-04)** | Backport (red-flags, source-class table, durable-vs-live, "First Response Shape", canonical-source comment) plus the repo's own filled companion kit make it its own worked example; it also points at First Motive as the canonical reference. Per-artifact claim *content* is, by nature, still author-supplied. |
+| P1-2 | Evidence loop (list → reader picks → audit) | **Resolved (2026-06-04)** | The Evidence route now encodes the turn-taking loop (list → reader picks → audit) in `templates/companion-kit/prompts/starter-prompts.md`, the implementation-repo template, and the repo's own `prompts/starter-prompts.md`. |
+| P1-3 | Lost conceptual spine | **Resolved (2026-06-04)** | One-line spine ("human frames → agent executes → expert reviews → save the learning") added to `README.md` and `docs/standard.md` Bottom Line. |
+| P1-4 | Correct but dry | **Resolved (2026-06-04)** | Inviting lead-ins added to `README.md` ("built to travel…") and the spine framing; kept restrained, not salesy. |
+| Priv | First Motive naming / leakage call | **Resolved** | `examples/first-motive-pilot.md` was genericized to a pattern doc — no D1/web-projection/architecture specifics remain, only the project name. New `docs/standard.md` "Audience, Access, and Exposure" + failure modes now govern this deliberately. |
+| Nit | Two overlapping rollout docs | **Resolved (2026-06-04)** | Merged into `docs/ubundi-rollout-map.md` (now carries priority order + first-pass + good-first-pilot); `docs/rollout-guide.md` deleted and references updated. |
+| Nit | Triple attribution | **Resolved (2026-06-04)** | `sources/every-after-automation.md` is now the canonical source note; `docs/every-pattern.md` and `sources/README.md` point to it instead of restating the links. |
+| Nit | Naming waffle (`agent-instructions.md` vs `AGENTS.md`) | **Resolved (2026-06-04)** | `docs/standard.md` states one default: `AGENTS.md` in any git repo, `agent-instructions.md` only in a non-repo companion folder; never both. |
+| Nit | Dangling `INDEX.md` reference | **Resolved (2026-06-04)** | Added a `docs/INDEX.md` stub to the implementation-repo template, so the template tree matches what `agent-mode.html` references. |
+| Nit | No LICENSE / contribution norm | **Resolved (2026-06-04)** | MIT `LICENSE` added (public + MIT, per author decision). |
 
-**Resolved since original review:** the audience/access/exposure gap (now an explicit standard section, encoding the Part 2 lesson backward into the standard) and the First Motive leakage call (example genericized).
+**Resolved since original review (earlier):** the audience/access/exposure gap (now an explicit standard section, encoding the Part 2 lesson backward into the standard) and the First Motive leakage call (example genericized).
 
 **Not re-verified this pass:** Part 2 items 4–5 and the smaller notes live in the separate `FirstMotive/first-motive` repo, outside `ubundi-agent-mode`. They were not re-inspected here.
 
 ## The single most important finding
+
+> **Resolved 2026-06-04.** The repo now dogfoods its own standard — root `claims.md`, `prompts/`, `objections-and-responses.md`, and `review.md` were added and wired into the README and `AGENTS.md`. The analysis below is kept as the original record of why it mattered.
 
 **The repo teaches the pattern but does not apply the pattern to itself.**
 

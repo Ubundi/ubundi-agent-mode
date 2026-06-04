@@ -2,9 +2,6 @@
 
 This folder records source notes for the Agent Mode standard.
 
-Primary inspiration:
-
-- [Dan Shipper: After Automation](https://every.to/p/after-automation)
-- [EveryInc/after-automation-agent-mode](https://github.com/EveryInc/after-automation-agent-mode)
+The canonical source note — with links and the adapt-not-copy boundary — is [`every-after-automation.md`](every-after-automation.md). Start there.
 
 Do not mirror full external articles, PDFs, private documents, Slack threads, or customer/commercial source material here unless the owner explicitly approves that boundary. Link and summarize instead.

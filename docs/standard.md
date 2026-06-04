@@ -8,6 +8,8 @@ The document, article, source pack, project page, docs folder, or information re
 
 The goal is not to make humans write for agents. The goal is to make valuable human context easier for agents to retrieve, apply, stress-test, and compound.
 
+The spine to keep in view: **a human frames the problem, the agent executes against good context, an expert reviews, and the learning is saved so it compounds.** Every layer in this standard exists to make some part of that loop faster or safer.
+
 ## Core Distinction
 
 There are two different meanings of "agent-readable." Ubundi Agent Mode is mainly about the second one.
@@ -114,6 +116,8 @@ repo/
 ```
 
 The root `AGENTS.md` stays the coding and editing contract. It can point to `docs/meta/agent-mode/README.md` for context-reading work, but it should not carry the whole prompt kit.
+
+**Naming default:** use `AGENTS.md` for the agent-instructions file in any git repo, since that is the convention coding agents already look for. Use `agent-instructions.md` only in a non-repo companion folder or document set where there is no coding-agent contract for `AGENTS.md` to be confused with. Pick one per surface; do not ship both.
 
 If the repo has a frontend, docs site, or field guide, Agent Mode should also be discoverable from the human UI. Add a minimal persistent `Agent` affordance to the shared shell: a small sticky/floating button or navbar item with an agent icon, accessible label, and link to the Agent Mode page. It should feel quiet, always reachable while reading, and not like a marketing CTA.
 

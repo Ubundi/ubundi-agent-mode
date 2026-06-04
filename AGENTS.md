@@ -13,6 +13,8 @@ Before answering or editing, read:
 
 Use [checklists/agent-mode-readiness.md](checklists/agent-mode-readiness.md) before calling any artifact Agent Mode ready.
 
+This repo dogfoods its own standard. For the claim map, prompt routes, objections, and review loop of the standard itself, see [claims.md](claims.md), [prompts/](prompts), and [review.md](review.md) — treat them as the worked example of the shape you are setting up elsewhere.
+
 ## Core Rule
 
 Agent Mode is a context interface.

@@ -15,6 +15,28 @@ human-readable artifact
   + workflow/application paths
 ```
 
+## Priority Order
+
+Apply Agent Mode first where context is valuable, reused, and easy to misunderstand — not "add `AGENTS.md` everywhere."
+
+1. Public or internal articles that should travel beyond the original reader.
+2. Informational repos, docs repos, and source-pack repos.
+3. Implementation repos with important docs — product, architecture, strategy, source notes.
+4. PDFs, decks, proposals, and investor-style packets.
+5. Company documents: memos, onboarding, strategy, decisions, long-form updates.
+6. Slack/canvas material, only after it has been reviewed and promoted into a durable artifact.
+
+## First Pass For Any Artifact
+
+1. Identify the human artifact and its audience.
+2. Decide whether the surface is primarily informational or implementation-oriented.
+3. Choose a weight class: Agent Card, sidecar, companion kit, or skill/runbook.
+4. Add source/freshness boundaries.
+5. Add understand, evidence, apply, and object prompt routes.
+6. Add privacy and approval boundaries.
+7. If there is a frontend or docs site, add a small persistent `Agent` affordance.
+8. Run the readiness checklist.
+
 ## Where To Apply It
 
 | Surface | Default Layer | Notes |
@@ -93,6 +115,10 @@ The agent should then:
 4. Preserve source/freshness/privacy boundaries.
 5. Keep coding-agent instructions separate from context Agent Mode.
 6. Verify with the readiness checklist.
+
+## Good First Pilot
+
+Pick one artifact that already matters and already has a human reader: an internal field-guide page, a project docs index, a source pack, a public or internal article, or a PDF that gets reused in meetings. Add Level 1 or Level 2 first; promote to Level 3 only after it proves repeated use.
 
 ## Guardrails
 

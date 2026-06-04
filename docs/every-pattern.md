@@ -2,10 +2,7 @@
 
 ## Source
 
-- Article: [Dan Shipper, "After Automation"](https://every.to/p/after-automation)
-- Companion repo: [EveryInc/after-automation-agent-mode](https://github.com/EveryInc/after-automation-agent-mode)
-
-This repo adapts the pattern. It does not mirror the full article or reproduce the source PDF.
+Attribution and links live in one place: [`sources/every-after-automation.md`](../sources/every-after-automation.md). This doc is about *what to learn and adapt* from the pattern, not about restating where it came from.
 
 ## The Pattern
 

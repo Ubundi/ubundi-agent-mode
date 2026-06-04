@@ -8,8 +8,10 @@ Use docs/meta/agent-mode as your operating frame. Explain what this repo is for,
 
 ## Evidence
 
+Run this as a turn-taking loop — list first, let the reader pick, then audit.
+
 ```text
-Pick the most important context claim. Check sources.md and tell me what supports it, what is stale, and where to inspect deeper evidence.
+List the repo's main context claims as a short numbered list, one line each. Stop and ask me which to inspect. Once I pick, check sources.md for that claim: what supports it, what is stale, and where to inspect deeper evidence.
 ```
 
 ## Apply
