@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python/local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+
+# JavaScript/docs tooling
+node_modules/
+dist/
+build/
+
+# Logs/temp
+*.log
+.tmp/
