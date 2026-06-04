@@ -1,11 +1,11 @@
 # Starter Prompts — Ubundi Agent Mode
 
-Use these after reading `README.md`, `docs/standard.md`, and `claims.md`. They operate the standard itself: the artifact under discussion is *your* surface, and this repo is the setup guide.
+Use these after reading `README.md`, `AGENTS.md`, `claims.md`, `review.md`, and `docs/standard.md`. They operate the standard itself first: this repo is the Agent Mode context surface for Agent Mode. Applying the pattern to *your* surface is one route after that context is loaded.
 
 ## Understand
 
 ```text
-Use Ubundi Agent Mode as your operating frame. Give me the cleanest version of what my target artifact is for, which Agent Mode weight class (L1–L4) it needs and why, and the three files in this repo that matter most for setting it up.
+Use the Ubundi Agent Mode repo as the context surface for Agent Mode itself. Explain Agent Mode back to me in practical terms: what it is, why it exists, what problem it solves, and how it differs from ordinary AGENTS.md or repo setup docs. Then name the files that matter most if I want to go deeper.
 ```
 
 ## Evidence
@@ -19,7 +19,7 @@ List the claims this standard makes (see claims.md) as a short numbered list wit
 ## Apply
 
 ```text
-Apply Ubundi Agent Mode to my artifact. Inspect what I have first if you can access it. Then give me the exact files or sections to add, the source/freshness and privacy boundaries to preserve, and one implementation prompt I should run next.
+Now apply Ubundi Agent Mode to my artifact. Inspect what I have first if you can access it. Then give me the exact files or sections to add, the source/freshness and privacy boundaries to preserve, and one implementation prompt I should run next.
 ```
 
 ## Object

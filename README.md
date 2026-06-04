@@ -8,7 +8,7 @@ The goal is simple: a human should be able to give an artifact plus its Agent Mo
 
 The spine underneath it all: **a human frames the problem, the agent executes against good context, an expert reviews, and the learning is saved so it compounds.** Agent Mode is the layer that makes that loop fast.
 
-This repo is built to travel: clone it, point an agent at it, and set up Agent Mode for your own surface in minutes. It works for Ubundi audiences and for outside teams that want the same pattern for their own repos, documents, PDFs, articles, source packs, decks, or other context-heavy artifacts.
+This repo is built to be read with an agent. Point your agent at it first to understand Agent Mode as a context standard: what it is, why it exists, what claims it makes, where it can fail, and how to apply it. Once that context is loaded, the same agent can help you make another repo, document, PDF, article, deck, source pack, or work paper Agent Mode-ready.
 
 It also dogfoods its own standard — see [claims.md](claims.md), [prompts/](prompts), and [review.md](review.md) for the repo treated as its own Level 3 companion.
 
@@ -17,11 +17,16 @@ It also dogfoods its own standard — see [claims.md](claims.md), [prompts/](pro
 Read these first:
 
 1. [AGENTS.md](AGENTS.md) - how agents should use and extend this repo.
-2. [docs/standard.md](docs/standard.md) - the core standard and weight classes.
-3. [docs/artifact-chooser.md](docs/artifact-chooser.md) - pick the right Agent Mode layer for the artifact you have.
-4. [docs/format-guide.md](docs/format-guide.md) - concrete layouts for repos, PDFs, docs, articles, source packs, decks, and work papers.
-5. [templates/](templates) - reusable Agent Cards, sidecars, companion kits, and implementation-repo templates.
-6. [sources/every-after-automation.md](sources/every-after-automation.md) - source note for the Every pattern this adapts.
+2. [claims.md](claims.md) - the claim map for Agent Mode itself.
+3. [prompts/starter-prompts.md](prompts/starter-prompts.md) - routes for understanding, evidence, application, and objection.
+4. [prompts/objections-and-responses.md](prompts/objections-and-responses.md) - the standard's strongest objections and red-team prompt.
+5. [review.md](review.md) - answer-quality and readiness gates.
+6. [docs/standard.md](docs/standard.md) - the core standard and weight classes.
+7. [docs/artifact-chooser.md](docs/artifact-chooser.md) - pick the right Agent Mode layer for the artifact you have.
+8. [docs/format-guide.md](docs/format-guide.md) - concrete layouts for repos, PDFs, docs, articles, source packs, decks, and work papers.
+9. [templates/](templates) - reusable Agent Cards, sidecars, companion kits, and implementation-repo templates.
+
+Read [sources/every-after-automation.md](sources/every-after-automation.md) only when you want the attribution and source basis for the Every pattern this adapts.
 
 Use [docs/ubundi-rollout-map.md](docs/ubundi-rollout-map.md) only when planning an Ubundi rollout or adapting the standard across a team. It is not required for a public first run.
 
@@ -38,19 +43,64 @@ This repo is about context-agent readability.
 
 Root `AGENTS.md` files still matter in software repos, but they are not the whole Agent Mode pattern. If a repo is mostly code, keep root `AGENTS.md` as the coding/editing contract and put the context layer under `docs/meta/agent-mode/`, `docs/agent-mode.md`, or a sidecar next to the informational document.
 
-## Copy Setup Prompt
+## Use This Repo With Your Agent
 
-Paste this into an agent when you want it to use this repo to set up Agent Mode for another artifact:
+Paste this into an agent when you want it to understand Agent Mode from this repo:
+
+```text
+You are reading the Ubundi Agent Mode repo as the Agent Mode context surface for Agent Mode itself.
+
+Use the repo to understand:
+- what Agent Mode is;
+- why it exists;
+- the distinction between coding-agent readability and context-agent readability;
+- the weight classes;
+- source, freshness, privacy, and review boundaries;
+- objections and failure modes;
+- how to apply the pattern to another artifact after you understand it.
+
+Read first:
+- README.md
+- AGENTS.md
+- claims.md
+- prompts/starter-prompts.md
+- prompts/objections-and-responses.md
+- review.md
+- docs/standard.md
+- docs/format-guide.md
+
+Do not answer from README.md alone. Treat claims.md as the claim map, prompts/ as the operating routes, and review.md as the quality gate. Read sources/ only when I ask for attribution, evidence, or freshness work.
+
+If you cannot access this repo directly, say so and tell me to paste README.md, AGENTS.md, claims.md, prompts/starter-prompts.md, prompts/objections-and-responses.md, review.md, docs/standard.md, and docs/format-guide.md. Do not guess the standard from memory.
+
+Start by explaining Agent Mode back to me in practical terms. Then ask whether I want to understand it, inspect the evidence, apply it to an artifact, or pressure-test it.
+```
+
+After your agent has that context, use one of these routes:
+
+| Route | Use When | Read Next |
+|---|---|---|
+| Learn Agent Mode | You want the concept, claims, boundaries, and failure modes. | `claims.md`, `docs/standard.md`, `prompts/`, `review.md` |
+| Apply Agent Mode | You want to make a specific artifact Agent Mode-ready. | `docs/artifact-chooser.md`, `docs/format-guide.md`, matching `templates/`, checklist |
+| Audit Agent Mode | You want to review whether an existing layer is good enough. | `checklists/agent-mode-readiness.md`, `review.md`, relevant template |
+
+## Apply It To Another Artifact
+
+Paste this into an agent after it understands Agent Mode, or when you already know you want to apply the standard:
 
 ```text
 You are helping me make an information surface context-readable for agents using Ubundi Agent Mode.
 
-Use this repo as your setup guide:
+Use this repo as the context source for Agent Mode:
 https://github.com/matthewubundi/ubundi-agent-mode
 
 Read first:
 - README.md
 - AGENTS.md
+- claims.md
+- prompts/starter-prompts.md
+- prompts/objections-and-responses.md
+- review.md
 - docs/standard.md
 - docs/artifact-chooser.md
 - docs/format-guide.md
@@ -62,7 +112,7 @@ If the target is an implementation repo, keep root AGENTS.md for coding-agent be
 
 If the target is a PDF, article, company document, source pack, deck, work paper, docs folder, or informational repo, choose the smallest useful Agent Mode layer: Agent Card, sidecar, or companion workflow kit.
 
-If you cannot access this repo directly, say so and tell me to paste README.md, docs/standard.md, docs/artifact-chooser.md, and the one template that matches my target — do not guess the standard from memory.
+If you cannot access this repo directly, say so and tell me to paste README.md, AGENTS.md, claims.md, prompts/starter-prompts.md, prompts/objections-and-responses.md, review.md, docs/standard.md, docs/artifact-chooser.md, docs/format-guide.md, and the one template that matches my target. Do not guess the standard from memory.
 
 Start by giving me:
 1. the cleanest version of what the target artifact is for;
@@ -94,11 +144,11 @@ Start by giving me:
 | [sources/](sources) | Source notes and attribution. |
 | [examples/](examples) | Applied patterns and internal pattern-source notes. |
 
-Most root-level files are not on the Start Here path on purpose. `claims.md`, `prompts/`, `review.md`, and `sources/` are this repo treated as its own Level 3 companion kit (the worked example of the shape you set up elsewhere). `index.html` and [DESIGN.MD](DESIGN.MD) are the Agent Mode site and its design contract — read DESIGN.MD before any frontend work. For setting up Agent Mode on a new artifact, follow Start Here and the templates; reach for the rest only when dogfooding, building the site, or auditing.
+`claims.md`, `prompts/`, `review.md`, and `sources/` are this repo treated as its own Level 3 companion kit. They are part of the main read path because the repo should teach Agent Mode before it asks an agent to apply the pattern elsewhere. `index.html` and [DESIGN.MD](DESIGN.MD) are the Agent Mode site and its design contract — read DESIGN.MD before any frontend work. For applying Agent Mode to a new artifact, use the Apply route above and the matching templates.
 
 ## Internal Pattern Source
 
-An internal Ubundi implementation repo helped shape this standard end-to-end. The public templates here are the source-safe, reusable version of the patterns it surfaced — red-flags stop-rules, the source-class table, durable-vs-live routing, the persistent `Agent` affordance, and the canonical-source comment that keeps markdown and web setup prompts in sync. See [examples/reference-implementation.md](examples/reference-implementation.md). The reference repo is internal, so treat it as pattern background rather than public proof.
+An internal Ubundi implementation repo helped shape this standard end-to-end. The public templates here are the source-safe, reusable version of the patterns it surfaced — red-flags stop-rules, the source-class table, durable-vs-live routing, the persistent `Agent` affordance, and the canonical-source comment that keeps markdown and web context prompts in sync. See [examples/reference-implementation.md](examples/reference-implementation.md). The reference repo is internal, so treat it as pattern background rather than public proof.
 
 ## Source Basis
 

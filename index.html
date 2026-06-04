@@ -321,8 +321,8 @@
 
 <body>
 <!--
-  CANONICAL SOURCE: README.md (Copy Setup Prompt) and docs/standard.md.
-  The setup prompt and prompt-route copy on this page are mirrored from the
+  CANONICAL SOURCE: README.md (Use This Repo With Your Agent) and docs/standard.md.
+  The context prompt and prompt-route copy on this page are mirrored from the
   markdown. Edit the markdown first, then update this page to match. Do not let
   the two silently diverge.
 -->
@@ -356,7 +356,7 @@
     <h1 class="display reveal d2">Give your agent the <em>context</em>, not just the document.</h1>
     <p class="hero__sub reveal d3">A standard for making information surfaces readable by humans and usable by agents. Hand your agent the artifact <em>plus</em> its Agent Mode layer — and get a better answer than from the artifact alone.</p>
     <div class="hero__actions reveal d4">
-      <button class="btn btn--filled" data-copy="setup-prompt">Copy setup prompt</button>
+      <button class="btn btn--filled" data-copy="setup-prompt">Copy context prompt</button>
       <a class="btn btn--outline" href="#distinction">See how it works</a>
     </div>
   </div>
@@ -364,36 +364,38 @@
   <div class="hero__prompt">
     <div class="promptcard">
       <div class="promptcard__head">
-        <span class="label">Setup prompt</span>
+        <span class="label">Context prompt</span>
         <span class="file">README.md</span>
       </div>
-      <pre id="setup-prompt">You are helping me make an information surface context-readable for agents using Ubundi Agent Mode.
+      <pre id="setup-prompt">You are reading the Ubundi Agent Mode repo as the Agent Mode context surface for Agent Mode itself.
 
-Use this repo as your setup guide:
+Use the repo to understand:
+- what Agent Mode is;
+- why it exists;
+- the distinction between coding-agent readability and context-agent readability;
+- the weight classes;
+- source, freshness, privacy, and review boundaries;
+- objections and failure modes;
+- how to apply the pattern to another artifact after you understand it.
+
+Use this repo:
 https://github.com/matthewubundi/ubundi-agent-mode
 
 Read first:
 - README.md
 - AGENTS.md
+- claims.md
+- prompts/starter-prompts.md
+- prompts/objections-and-responses.md
+- review.md
 - docs/standard.md
-- docs/artifact-chooser.md
 - docs/format-guide.md
-- templates/agent-card.md
-- templates/sidecar.agent.md
-- checklists/agent-mode-readiness.md
 
-If the target is an implementation repo, keep root AGENTS.md for coding-agent behavior and put the context Agent Mode layer under docs/meta/agent-mode/ or the nearest docs/source surface.
+Do not answer from README.md alone. Treat claims.md as the claim map, prompts/ as the operating routes, and review.md as the quality gate. Read sources/ only when I ask for attribution, evidence, or freshness work.
 
-If the target is a PDF, article, company document, source pack, deck, work paper, docs folder, or informational repo, choose the smallest useful Agent Mode layer: Agent Card, sidecar, or companion workflow kit.
+If you cannot access this repo directly, say so and tell me to paste README.md, AGENTS.md, claims.md, prompts/starter-prompts.md, prompts/objections-and-responses.md, review.md, docs/standard.md, and docs/format-guide.md. Do not guess the standard from memory.
 
-If you cannot access this repo directly, say so and tell me to paste README.md, docs/standard.md, docs/artifact-chooser.md, and the one template that matches my target — do not guess the standard from memory.
-
-Start by giving me:
-1. the cleanest version of what the target artifact is for;
-2. which Agent Mode weight class it needs and why;
-3. the exact files or sections you would add;
-4. the source/freshness and privacy boundaries to preserve;
-5. one implementation prompt I should run next.</pre>
+Start by explaining Agent Mode back to me in practical terms. Then ask whether I want to understand it, inspect the evidence, apply it to an artifact, or pressure-test it.</pre>
       <div class="promptcard__foot">
         <button class="btn btn--dark" data-copy="setup-prompt">Copy</button>
         <span class="promptcard__hint">Paste into Claude, Codex, or any agent.</span>
@@ -441,7 +443,7 @@ Start by giving me:
         <h3>What is the cleanest version of this?</h3>
         <p class="job"><b>Agent job:</b> extract claims, decisions, affected owners, and current implications.</p>
         <button class="route__copy" data-copy="rp-understand">Copy understand prompt</button>
-        <script type="text/plain" id="rp-understand">Use Ubundi Agent Mode as your operating frame. Give me the cleanest version of what my target artifact is for, which Agent Mode weight class (L1–L4) it needs and why, and the three files in this repo that matter most for setting it up.</script>
+        <script type="text/plain" id="rp-understand">Use the Ubundi Agent Mode repo as the context surface for Agent Mode itself. Explain Agent Mode back to me in practical terms: what it is, why it exists, what problem it solves, and how it differs from ordinary AGENTS.md or repo setup docs. Then name the files that matter most if I want to go deeper.</script>
       </div>
       <div class="route">
         <span class="route__n">02 / Evidence</span>
@@ -455,14 +457,14 @@ Start by giving me:
         <h3>What should change in my work?</h3>
         <p class="job"><b>Agent job:</b> produce role-specific tasks, doc updates, context deltas, and workflow changes.</p>
         <button class="route__copy" data-copy="rp-apply">Copy apply prompt</button>
-        <script type="text/plain" id="rp-apply">Apply Ubundi Agent Mode to my artifact. Inspect what I have first if you can access it. Then give me the exact files or sections to add, the source/freshness and privacy boundaries to preserve, and one implementation prompt I should run next.</script>
+        <script type="text/plain" id="rp-apply">Now apply Ubundi Agent Mode to my artifact. Inspect what I have first if you can access it. Then give me the exact files or sections to add, the source/freshness and privacy boundaries to preserve, and one implementation prompt I should run next.</script>
       </div>
       <div class="route">
         <span class="route__n">04 / Object</span>
         <h3>What might be wrong or risky?</h3>
         <p class="job"><b>Agent job:</b> steelman objections, name failure modes, and propose review criteria.</p>
         <button class="route__copy" data-copy="rp-object">Copy object prompt</button>
-        <script type="text/plain" id="rp-object">Steelman the strongest objection to adding an Agent Mode layer to my artifact. Then tell me what would make the layer not worth it, and the smallest version that would still pay off.</script>
+        <script type="text/plain" id="rp-object">Steelman the strongest objection to adding an Agent Mode layer to my artifact (see prompts/objections-and-responses.md). Then tell me what would make the layer not worth it, and the smallest version that would still pay off.</script>
       </div>
     </div>
   </div>
@@ -521,7 +523,7 @@ Start by giving me:
       <div class="step">
         <span class="step__n">Step 01</span>
         <h3>Point an agent at the repo</h3>
-        <p>Paste the setup prompt into Claude or Codex with a link to <code>ubundi-agent-mode</code>.</p>
+        <p>Paste the context prompt into Claude or Codex with a link to <code>ubundi-agent-mode</code>.</p>
       </div>
       <div class="step">
         <span class="step__n">Step 02</span>
@@ -535,7 +537,7 @@ Start by giving me:
       </div>
     </div>
     <div class="setup__foot">
-      <button class="btn btn--dark" data-copy="setup-prompt">Copy setup prompt</button>
+      <button class="btn btn--dark" data-copy="setup-prompt">Copy context prompt</button>
       &nbsp;&nbsp;
       <a class="btn btn--ghost" href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/docs/standard.md">Read the standard <span class="arrow">→</span></a>
     </div>
@@ -587,7 +589,7 @@ Start by giving me:
 </footer>
 
 <!-- Sticky Agent affordance -->
-<button class="agent-fab" data-copy="setup-prompt" aria-label="Copy the Agent Mode setup prompt">
+<button class="agent-fab" data-copy="setup-prompt" aria-label="Copy the Agent Mode context prompt">
   <span class="diamond" aria-hidden="true"></span>
   <span class="agent-fab__txt">Agent</span>
 </button>

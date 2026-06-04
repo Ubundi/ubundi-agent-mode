@@ -1,19 +1,23 @@
 # Agent Instructions
 
-This repo is an agent-facing guide for setting up Ubundi Agent Mode. Its job is to help agents make information surfaces context-readable, not merely coding-agent-readable.
+This repo is the Agent Mode context surface for Agent Mode itself. Its job is to help agents understand Agent Mode, then use that context to make information surfaces context-readable, not merely coding-agent-readable.
 
 ## Read First
 
 Before answering or editing, read:
 
 1. [README.md](README.md)
-2. [docs/standard.md](docs/standard.md)
-3. [docs/format-guide.md](docs/format-guide.md)
-4. The template that matches the target artifact.
+2. [claims.md](claims.md)
+3. [prompts/starter-prompts.md](prompts/starter-prompts.md)
+4. [prompts/objections-and-responses.md](prompts/objections-and-responses.md)
+5. [review.md](review.md)
+6. [docs/standard.md](docs/standard.md)
+7. [docs/format-guide.md](docs/format-guide.md)
+8. The template that matches the target artifact, when the task is to apply Agent Mode to a specific artifact.
 
 Use [checklists/agent-mode-readiness.md](checklists/agent-mode-readiness.md) before calling any artifact Agent Mode ready.
 
-This repo dogfoods its own standard. For the claim map, prompt routes, objections, and review loop of the standard itself, see [claims.md](claims.md), [prompts/](prompts), and [review.md](review.md) — treat them as the worked example of the shape you are setting up elsewhere.
+This repo dogfoods its own standard. For the claim map, prompt routes, objections, and review loop of Agent Mode itself, see [claims.md](claims.md), [prompts/](prompts), and [review.md](review.md). Treat those files as the operating context first; setting up Agent Mode on another artifact is one downstream route.
 
 ## Core Rule
 
