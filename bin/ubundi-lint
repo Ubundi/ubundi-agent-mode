@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Lightweight checks for Ubundi Agent Mode markdown surfaces."""
+
+from __future__ import annotations
+
+import argparse
+import pathlib
+import re
+import sys
+
+REQUIRED_ROUTES = {"understand", "evidence", "apply", "object"}
+METADATA_FIELDS = [
+    "schema",
+    "artifact type",
+    "exposure",
+    "access assumption",
+    "freshness",
+    "owner / reviewer",
+    "supported routes",
+]
+FRONTMATTER_FIELDS = [
+    "agent_mode_schema",
+    "artifact_type",
+    "exposure",
+    "access_assumption",
+    "freshness",
+    "owner_reviewer",
+    "supported_routes",
+]
+
+
+def iter_markdown(paths: list[str]) -> list[pathlib.Path]:
+    files: list[pathlib.Path] = []
+    for raw in paths:
+        path = pathlib.Path(raw)
+        if path.is_dir():
+            files.extend(sorted(path.rglob("*.md")))
+        elif path.suffix == ".md" or path.name.endswith(".agent.md"):
+            files.append(path)
+    return files
+
+
+def is_agent_mode_surface(path: pathlib.Path, text: str) -> bool:
+    name = path.name
+    if "agent_mode_schema:" in text or "Agent Mode metadata:" in text:
+        return True
+    if name.endswith(".agent.md"):
+        return True
+    if name in {"agent-card.md", "company-document-agent-card.md", "article-agent-mode.md"}:
+        return True
+    return False
+
+
+def has_frontmatter(text: str) -> bool:
+    return text.startswith("---\n") and "\n---\n" in text[4:]
+
+
+def frontmatter_block(text: str) -> str:
+    if not has_frontmatter(text):
+        return ""
+    return text.split("\n---\n", 1)[0][4:]
+
+
+def has_inline_metadata(text: str) -> bool:
+    return "Agent Mode metadata:" in text
+
+
+def check_metadata(path: pathlib.Path, text: str) -> list[str]:
+    errors: list[str] = []
+    if has_frontmatter(text):
+        block = frontmatter_block(text)
+        for field in FRONTMATTER_FIELDS:
+            if not re.search(rf"^{re.escape(field)}\s*:", block, re.MULTILINE):
+                errors.append(f"missing frontmatter field `{field}`")
+        for route in REQUIRED_ROUTES:
+            if not re.search(rf"^\s*-\s*{route}\s*$", block, re.MULTILINE):
+                errors.append(f"missing supported route `{route}` in frontmatter")
+        return errors
+
+    if has_inline_metadata(text):
+        lower = text.lower()
+        for field in METADATA_FIELDS:
+            if field not in lower:
+                errors.append(f"missing inline metadata field `{field}`")
+        for route in REQUIRED_ROUTES:
+            if route not in lower:
+                errors.append(f"missing supported route `{route}` in inline metadata")
+        return errors
+
+    errors.append("missing Agent Mode metadata block or frontmatter")
+    return errors
+
+
+def check_prompt_routes(text: str) -> list[str]:
+    errors: list[str] = []
+    lower = text.lower()
+    for route in REQUIRED_ROUTES:
+        if route not in lower:
+            errors.append(f"missing route `{route}`")
+    return errors
+
+
+def check_liveness(text: str) -> list[str]:
+    lower = text.lower()
+    live_markers = ["### live source route", "live_source_routes:"]
+    if not any(marker in lower for marker in live_markers):
+        return []
+
+    required = [
+        "tool or connector",
+        "required proof value",
+        "unavailable-source behavior",
+        "stop rule",
+    ]
+    return [f"live-source route missing `{item}`" for item in required if item not in lower]
+
+
+def check_length(path: pathlib.Path, text: str) -> list[str]:
+    errors: list[str] = []
+    words = len(re.findall(r"\S+", text))
+    lines = text.count("\n") + 1
+    name = path.name
+
+    if "agent-card" in name and words > 450:
+        errors.append(f"Agent Card template is long ({words} words)")
+    if name.endswith(".agent.md") and lines > 250:
+        errors.append(f"sidecar is long ({lines} lines)")
+    return errors
+
+
+def lint_file(path: pathlib.Path) -> list[str]:
+    text = path.read_text(encoding="utf-8")
+    if not is_agent_mode_surface(path, text):
+        return []
+
+    errors: list[str] = []
+    errors.extend(check_metadata(path, text))
+    errors.extend(check_prompt_routes(text))
+    errors.extend(check_liveness(text))
+    errors.extend(check_length(path, text))
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Lint Ubundi Agent Mode markdown files.")
+    parser.add_argument("paths", nargs="+", help="Markdown files or directories to lint")
+    args = parser.parse_args()
+
+    failed = False
+    for path in iter_markdown(args.paths):
+        errors = lint_file(path)
+        if errors:
+            failed = True
+            for error in errors:
+                print(f"{path}: {error}")
+
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

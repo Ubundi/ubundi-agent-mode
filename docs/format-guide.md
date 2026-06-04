@@ -18,6 +18,7 @@ Every Agent Mode surface should answer five questions:
 
 Required pieces:
 
+- Metadata: schema version, artifact type, exposure, access assumption, freshness, owner/reviewer, and supported routes.
 - Clear human artifact.
 - First-use setup prompt.
 - Read-first path.
@@ -148,6 +149,8 @@ Add a minimal persistent affordance to the shared frontend shell:
 A home-page tile or a single nav entry makes Agent Mode *discoverable* but not *persistent*. If the goal is reach-while-reading, use a sticky/floating affordance, or a nav item that renders on every reading page — not only a landing-page tile.
 
 Do not hide Agent Mode only in a footer, README, search index, or deep docs tree. Do not use a large marketing card. Do not show a Human/Agent toggle unless the UI truly has two rendering modes; otherwise use a single `Agent` affordance that opens the Agent Mode screen.
+
+For public docs sites, optional programmatic discovery can point to the same Agent Mode page from an `llms.txt`-style index. See [llms-txt-alignment.md](llms-txt-alignment.md). Treat that as discovery only; it does not replace the visible affordance or the site's access controls.
 
 ## PDF Format
 

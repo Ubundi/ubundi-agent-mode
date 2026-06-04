@@ -14,6 +14,8 @@ If a repo has a frontend, docs site, internal field guide, or public article UI,
 
 Do not use a large marketing card. Do not show a Human/Agent toggle unless the UI truly has two rendering modes.
 
+For public docs sites, an `llms.txt`-style index may also link to the same Agent Mode page. Keep that as optional programmatic discovery; it does not replace this visible affordance or the site's access controls.
+
 ## Generic HTML Sketch
 
 ```html

@@ -47,6 +47,24 @@ Infer these from where the layer lives, and assume the context the surface impli
 
 Every needed a setup-prompt fallback and a public-reader framing because its surface was public. A private internal repo does not — assume the access its readers have, and keep the always-true rule: do not answer from the artifact alone.
 
+Exposure labels guide agent behavior; they are not access control. Public/internal/private separation must still be enforced by the runtime surface: repository permissions, document sharing, filesystem access, connector scopes, gateway rules, or a human approval path. An Agent Mode layer should name the boundary clearly, but it must not pretend markdown can prevent access by itself. Use [`docs/security-boundaries.md`](security-boundaries.md) for the reusable boundary protocol.
+
+## Metadata Contract
+
+Every reusable Agent Mode layer should expose a small metadata block so a future schema, linter, or human reviewer can inspect the same basics.
+
+Required fields:
+
+- schema version: `agent-mode-v1`;
+- artifact type;
+- exposure: public, internal, or private;
+- access assumption;
+- freshness;
+- owner or reviewer;
+- supported routes: understand, evidence, apply, object.
+
+Inline Agent Cards can use a short `Agent Mode metadata` section. Sidecars and standalone Agent Mode pages should use frontmatter when the format supports it.
+
 ## Source Basis
 
 Every's `After Automation` companion repo is the model to adapt, not copy wholesale. It gives the reader's agent:
@@ -159,6 +177,15 @@ Skip it for:
 
 Default to Level 1. Promote only when repeated use justifies the extra surface.
 
+Size guidance:
+
+- Level 1 should usually fit in one screen or roughly 150-300 words.
+- Level 2 should usually stay under 1,500 words unless it includes page or slide maps.
+- Level 3 should stay navigable through read-first files and should not force source archives into the first-run path.
+- Level 4 should be created only after repeated behavior proves the context layer is not enough.
+
+Promote beyond Level 1 only when repeated use, high stakes, public travel, multi-role use, source freshness, or approval boundaries justify the added surface.
+
 ## Standard Prompt Routes
 
 Each Agent Mode surface should support at least these four routes:
@@ -186,7 +213,7 @@ Two failure modes survive an otherwise good Agent Mode layer because a faked ans
 
 A current-state answer must show a concrete value fetched from the live source — a count, a row, a status, a timestamp, a named line item — not just cite the endpoint, dashboard, or tracker. Citing the source proves the agent *knew where to look*; quoting a fetched value proves it *actually looked*. An agent that reconstructs a plausible live state from stale markdown produces an answer indistinguishable from a real fetch unless the layer demands the evidence.
 
-This is why the routing rule "answer current-state from the live source" is not enough on its own. Pair every live-source route with a proof-of-liveness requirement, and make the absence of a fetched value a stop-rule in `review.md`.
+This is why the routing rule "answer current-state from the live source" is not enough on its own. Pair every live-source route with a proof-of-liveness requirement, and make the absence of a fetched value a stop-rule in `review.md`. Use [`docs/liveness-protocol.md`](liveness-protocol.md) for the route shape: live source, tool or connector, required proof value, unavailable-source behavior, and stop rule.
 
 ### Independent Objection
 
@@ -221,6 +248,8 @@ Before treating a document as Agent Mode ready, check:
 - Does the Object route ask for at least one failure mode beyond the layer's own pre-listed objections?
 - Would the agent produce better context than if it only saw the human artifact?
 - Is the Agent Mode layer smaller and more navigable than the full artifact?
+- Does the layer expose the required metadata fields for its weight class?
+- Has the human artifact changed since the Agent Mode sidecar, claim map, or source map was reviewed?
 - In implementation repos, does root `AGENTS.md` stay separate from the context layer?
 - If there is a frontend or docs site, is Agent Mode visible from normal reading pages?
 - If the frontend shows the setup prompt or starter prompts, is each one one-click copyable?

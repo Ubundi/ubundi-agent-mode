@@ -1,3 +1,17 @@
+---
+agent_mode_schema: agent-mode-v1
+artifact_type: article
+exposure: public | internal | private
+access_assumption:
+freshness:
+owner_reviewer:
+supported_routes:
+  - understand
+  - evidence
+  - apply
+  - object
+---
+
 # [Article Title] Agent Mode
 
 ## Human Article
@@ -74,4 +88,5 @@ Put each route's runnable prompt in its own fenced block. When this page is rend
 
 - A reader's agent gets a more source-aware answer than from the article alone.
 - Public, internal, private, customer, commercial, and approval-gated boundaries are honored.
-- Current-state claims name their freshness basis.
+- Current-state claims name their live source and quote a fetched proof value when one exists.
+- Exposure labels guide agent behavior; runtime access control must still be enforced by the document system, repo, connector, or gateway.

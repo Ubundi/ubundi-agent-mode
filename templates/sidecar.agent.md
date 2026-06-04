@@ -1,3 +1,17 @@
+---
+agent_mode_schema: agent-mode-v1
+artifact_type: document
+exposure: public | internal | private
+access_assumption:
+freshness:
+owner_reviewer:
+supported_routes:
+  - understand
+  - evidence
+  - apply
+  - object
+---
+
 # [Document Name] Agent Mode
 
 Use this as `document-name.agent.md` when the main document should stay clean.
@@ -45,7 +59,9 @@ Start by giving me:
 | Source | Status | Last checked | Notes |
 |---|---|---|---|
 
-Route unstable current-state values to their live source. Do not copy private, customer, commercial, or approval-gated source text outside the exposure boundary named above.
+Route unstable current-state values to their live source. For each live route, name the owning source, tool or connector, required proof value, unavailable-source behavior, and stop rule. Do not synthesize live state from stale markdown.
+
+Do not copy private, customer, commercial, or approval-gated source text outside the exposure boundary named above. Exposure labels guide agent behavior; runtime access control must still be enforced by the document system, repo, connector, or gateway.
 
 ## Prompt Routes
 

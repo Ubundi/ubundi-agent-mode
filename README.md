@@ -133,7 +133,14 @@ Start by giving me:
 | [docs/artifact-chooser.md](docs/artifact-chooser.md) | Public-first router for choosing the right layer for a repo, document, PDF, article, deck, source pack, or work paper. |
 | [docs/format-guide.md](docs/format-guide.md) | Exact shapes for GitHub repos, implementation repos, PDFs, company documents, articles, source packs, decks, and work papers. |
 | [docs/every-pattern.md](docs/every-pattern.md) | What to learn from Every's `After Automation` Agent Mode pattern. |
+| [docs/research-application-roadmap.md](docs/research-application-roadmap.md) | How to apply the local research memo to confirm, tighten, and roadmap Agent Mode improvements. |
+| [docs/liveness-protocol.md](docs/liveness-protocol.md) | Contract for live-source routes, proof values, unavailable-source behavior, and stop rules. |
+| [docs/security-boundaries.md](docs/security-boundaries.md) | Protocol for exposure labels, runtime enforcement, tool boundaries, and boundary-safety review. |
+| [docs/evaluation.md](docs/evaluation.md) | Manual rubric for comparing artifact-only output with artifact-plus-Agent-Mode output. |
+| [docs/llms-txt-alignment.md](docs/llms-txt-alignment.md) | Optional discovery guidance for linking public Agent Mode pages from `llms.txt`-style indexes. |
 | [docs/ubundi-rollout-map.md](docs/ubundi-rollout-map.md) | Optional Ubundi/team rollout planning map. Not required for outside users setting up one artifact. |
+| [schemas/agent-mode-v1.schema.json](schemas/agent-mode-v1.schema.json) | Draft metadata schema for Agent Mode frontmatter and future validation. |
+| [bin/ubundi-lint](bin/ubundi-lint) | Lightweight local linter for metadata, routes, liveness-route shape, and obvious bloat. |
 | [templates/agent-card.md](templates/agent-card.md) | Inline Agent Card template. |
 | [templates/sidecar.agent.md](templates/sidecar.agent.md) | Sidecar template for a clean human artifact. |
 | [templates/companion-kit/](templates/companion-kit) | Every-shaped companion repo/folder template. |

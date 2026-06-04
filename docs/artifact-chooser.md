@@ -33,6 +33,13 @@ Default to Level 1. Promote only when one of these is true:
 - The human artifact should stay clean, but agents need claims, page maps, prompts, or review gates.
 - The same workflow will be repeated enough that a companion kit or skill will save real time.
 
+Size guardrails:
+
+- Level 1 Agent Card: one screen, roughly 150-300 words.
+- Level 2 sidecar: usually under 1,500 words unless page, slide, or source maps need more room.
+- Level 3 companion kit: only when read-first routing matters; source archives stay out of the first-run path.
+- Level 4 skill/runbook: only after repeated agent behavior proves a static context layer is not enough.
+
 ## Stop Rules
 
 - Do not create a companion kit for an ordinary note when an Agent Card would work.
@@ -40,6 +47,7 @@ Default to Level 1. Promote only when one of these is true:
 - Do not publish private, customer, commercial, or approval-gated material into a public layer.
 - Do not copy unstable live state into markdown when a live source owns it.
 - Do not treat root `AGENTS.md` as the whole context layer for a software repo.
+- Do not promote to Level 3 because it feels more complete; promote because review, reuse, public travel, or live-source boundaries require it.
 
 ## First Agent Prompt
 

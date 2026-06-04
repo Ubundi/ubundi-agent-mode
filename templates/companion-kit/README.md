@@ -1,3 +1,17 @@
+---
+agent_mode_schema: agent-mode-v1
+artifact_type: companion-kit
+exposure: public | internal | private
+access_assumption:
+freshness:
+owner_reviewer:
+supported_routes:
+  - understand
+  - evidence
+  - apply
+  - object
+---
+
 # [Artifact Name] Agent Mode
 
 This companion kit helps a reader's agent understand, inspect, apply, and challenge:
@@ -5,8 +19,10 @@ This companion kit helps a reader's agent understand, inspect, apply, and challe
 - Human artifact:
 - Intended readers:
 - Intended agents:
-- Access assumed (infer from the surface — e.g. internal repo: readers' agents have repo access):
+- Access assumed (infer from the surface - e.g. internal repo: readers' agents have repo access):
 - Exposure (public / internal / private):
+- Approved context surfaces:
+- Private or excluded surfaces:
 
 ## Read First
 

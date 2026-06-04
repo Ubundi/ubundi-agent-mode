@@ -1,9 +1,25 @@
+---
+agent_mode_schema: agent-mode-v1
+artifact_type: implementation-repo-context-kit
+exposure: public | internal | private
+access_assumption:
+freshness:
+owner_reviewer:
+supported_routes:
+  - understand
+  - evidence
+  - apply
+  - object
+---
+
 # [Repo Name] Agent Mode
 
 This Agent Mode kit helps a reader's agent understand and use the repo's informational context. It is separate from root `AGENTS.md`, which is for safe code editing.
 
-- Intended agents / access assumed (infer from the surface — an internal repo assumes readers' agents have repo access):
+- Intended agents / access assumed (infer from the surface - an internal repo assumes readers' agents have repo access):
 - Exposure (public / internal / private):
+- Approved context surfaces:
+- Private or excluded surfaces:
 
 ## Read First
 
@@ -68,3 +84,5 @@ Next prompt:
 Use live source systems for changing state. Do not copy unstable values into this kit when the repo has a live tracker, database, dashboard, or source-of-truth API.
 
 Keep this kit in the same exposure class as the repo or docs it describes. Internal details may guide internal answers, but customer, commercial, or approval-gated details must not cross into external-facing output without owner approval.
+
+Exposure labels guide agent behavior; runtime access control must still be enforced by repository permissions, document sharing, connector scopes, gateway rules, or human approval.

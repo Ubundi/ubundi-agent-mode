@@ -5,6 +5,15 @@ Paste this into a company document when the doc should be quickly usable by a re
 ```markdown
 ## Agent Card
 
+**Agent Mode metadata:**
+- Schema: agent-mode-v1
+- Artifact type: company document
+- Exposure: public / internal / private
+- Access assumption:
+- Freshness:
+- Owner / reviewer:
+- Supported routes: understand, evidence, apply, object
+
 **Core point:**
 
 **Why it matters now:**
@@ -33,4 +42,5 @@ Paste this into a company document when the doc should be quickly usable by a re
 - Do not carry private notes, customer-sensitive details, or commercial details outside their approved boundary.
 - If the document conflicts with a newer source, say so before answering.
 - Route changing status, owner, date, cost, or count values to the live source when one exists.
+- Exposure labels guide agent behavior; runtime access control must still be enforced by the document system, repo, connector, or gateway.
 ```

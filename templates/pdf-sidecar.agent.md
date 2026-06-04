@@ -1,3 +1,17 @@
+---
+agent_mode_schema: agent-mode-v1
+artifact_type: pdf
+exposure: public | internal | private
+access_assumption:
+freshness:
+owner_reviewer:
+supported_routes:
+  - understand
+  - evidence
+  - apply
+  - object
+---
+
 # [PDF Name] Agent Mode
 
 ## How To Use This
@@ -44,7 +58,9 @@ Start by giving me:
 | Source | Status | Last checked | Notes |
 |---|---|---|---|
 
-Route unstable current-state values to their live source. Keep citations and quotes inside the exposure boundary named above.
+Route unstable current-state values to their live source. For each live route, name the owning source, tool or connector, required proof value, unavailable-source behavior, and stop rule. Do not synthesize live state from stale PDF text.
+
+Keep citations and quotes inside the exposure boundary named above. Exposure labels guide agent behavior; runtime access control must still be enforced by the document system, repo, connector, or gateway.
 
 ## Prompt Routes
 

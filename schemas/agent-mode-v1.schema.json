@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ubundi.com/schemas/agent-mode-v1.schema.json",
+  "title": "Ubundi Agent Mode metadata",
+  "type": "object",
+  "required": [
+    "agent_mode_schema",
+    "artifact_type",
+    "exposure",
+    "access_assumption",
+    "freshness",
+    "owner_reviewer",
+    "supported_routes"
+  ],
+  "properties": {
+    "agent_mode_schema": {
+      "const": "agent-mode-v1"
+    },
+    "artifact_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exposure": {
+      "type": "string",
+      "enum": ["public", "internal", "private"]
+    },
+    "access_assumption": {
+      "type": "string"
+    },
+    "freshness": {
+      "type": "string"
+    },
+    "owner_reviewer": {
+      "type": "string"
+    },
+    "supported_routes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["understand", "evidence", "apply", "object"]
+      },
+      "contains": {
+        "const": "understand"
+      },
+      "minItems": 4,
+      "uniqueItems": true
+    },
+    "live_source_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "live_source",
+          "tool_or_connector",
+          "required_proof_value",
+          "unavailable_source_behavior",
+          "stop_rule"
+        ],
+        "properties": {
+          "live_source": { "type": "string" },
+          "tool_or_connector": { "type": "string" },
+          "required_proof_value": { "type": "string" },
+          "unavailable_source_behavior": { "type": "string" },
+          "stop_rule": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

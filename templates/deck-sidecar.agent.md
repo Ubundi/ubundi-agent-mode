@@ -1,3 +1,17 @@
+---
+agent_mode_schema: agent-mode-v1
+artifact_type: deck
+exposure: public | internal | private
+access_assumption:
+freshness:
+owner_reviewer:
+supported_routes:
+  - understand
+  - evidence
+  - apply
+  - object
+---
+
 # [Deck / Proposal / Packet Name] Agent Mode
 
 Use this sidecar beside a slide deck, proposal, board packet, investor-style packet, or meeting handout whose human format should stay clean.
@@ -50,7 +64,7 @@ Start by giving me:
 |---|---|---|---|---|
 | | | | | |
 
-Current-state values should come from the live source when one exists. Quote a fetched value as proof of liveness; do not rely on stale slide text for changing counts, costs, owners, statuses, timelines, or metrics.
+Current-state values should come from the live source when one exists. For each live route, name the owning source, tool or connector, required proof value, unavailable-source behavior, and stop rule. Quote a fetched value as proof of liveness; do not rely on stale slide text for changing counts, costs, owners, statuses, timelines, or metrics.
 
 ## Prompts To Run
 
@@ -63,5 +77,6 @@ Current-state values should come from the live source when one exists. Quote a f
 ## Boundaries
 
 - Do not copy private, customer, commercial, or approval-gated material outside the named exposure boundary.
+- Exposure labels guide agent behavior; runtime access control must still be enforced by the document system, repo, connector, or gateway.
 - Proposed updates to shared context remain proposals until the responsible owner approves them.
 - If source context is stale, missing, or conflicting, say so before answering confidently.
