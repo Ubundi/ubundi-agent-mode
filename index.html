@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubundi Agent Mode — a context layer for your agent</title>
+<meta name="description" content="A standard for making information surfaces readable by humans and usable by agents. Give your agent the artifact plus its Agent Mode layer, and get a better answer than from the artifact alone.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Palette — Peak Design (DESIGN.MD) */
+    --carbon-ink: #1a211e;
+    --paper-white: #ffffff;
+    --true-black: #000000;
+    --obsidian: #0c0c0c;
+    --fog: #eef1f0;
+    --mist: #e0e0e0;
+    --graphite: #606562;
+    --ash-border: #cccfcd;
+    --slate: #363537;
+    --pewter: #4e4e4e;
+    --ember-red: #cc2e39;
+
+    /* Type */
+    --font-display: "Playfair Display", ui-serif, Georgia, "Times New Roman", serif;
+    --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-label: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Shape */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-full: 9999px;
+    --maxw: 1280px;
+    --section-pad: 96px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper-white);
+    color: var(--carbon-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Shared type utilities ───────────────────────────── */
+  .label {
+    font-family: var(--font-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 13px;
+    line-height: 1.1;
+  }
+  .eyebrow {
+    font-family: var(--font-label);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+    color: var(--graphite);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .mono { font-family: var(--font-mono); }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+
+  /* ── Announcement bar ────────────────────────────────── */
+  .announce {
+    background: var(--carbon-ink);
+    color: var(--paper-white);
+    text-align: center;
+    padding: 9px 16px;
+  }
+  .announce .label { font-size: 11.5px; letter-spacing: 0.12em; }
+  .announce a { border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 1px; }
+  .announce a:hover { border-color: var(--paper-white); }
+
+  /* ── Nav ─────────────────────────────────────────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--paper-white);
+    border-bottom: 1px solid var(--mist);
+  }
+  .nav__inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 32px;
+    height: 66px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand__mark {
+    width: 14px; height: 14px; background: var(--carbon-ink);
+    transform: rotate(45deg); flex: none;
+  }
+  .brand__name { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 14px; }
+  .brand__name span { color: var(--graphite); }
+  .nav__links { display: flex; align-items: center; gap: 32px; }
+  .nav__links a { transition: color .15s ease; }
+  .nav__plain { color: var(--slate); }
+  .nav__plain:hover { color: var(--carbon-ink); }
+  .nav__cta {
+    border: 1px solid var(--carbon-ink); color: var(--carbon-ink);
+    padding: 9px 16px; border-radius: var(--radius-sm); transition: background .15s ease, color .15s ease;
+  }
+  .nav__cta:hover { background: var(--carbon-ink); color: var(--paper-white); }
+  .nav__links a.nav__plain { display: inline; }
+  @media (max-width: 760px) {
+    .nav__plain { display: none !important; }
+    .nav__links { gap: 16px; }
+  }
+
+  /* ── Hero ────────────────────────────────────────────── */
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 620px; }
+  .hero__text {
+    background: var(--obsidian); color: var(--paper-white);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px clamp(40px, 6vw, 96px);
+  }
+  .hero__text .eyebrow { color: rgba(255,255,255,0.6); }
+  .hero h1 {
+    margin: 18px 0 0; color: var(--paper-white);
+    font-size: clamp(40px, 5.4vw, 76px);
+  }
+  .hero h1 em { font-style: italic; }
+  .hero__sub {
+    margin: 26px 0 0; max-width: 30ch;
+    color: rgba(255,255,255,0.72); font-size: 17px; line-height: 1.55;
+  }
+  .hero__actions { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn {
+    font-family: var(--font-label); font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; font-size: 14px; cursor: pointer;
+    padding: 13px 22px; border-radius: var(--radius-sm); border: 1px solid transparent;
+    transition: opacity .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .btn--filled { background: var(--paper-white); color: var(--carbon-ink); }
+  .btn--filled:hover { opacity: 0.85; }
+  .btn--outline { background: transparent; color: var(--paper-white); border-color: rgba(255,255,255,0.55); }
+  .btn--outline:hover { border-color: var(--paper-white); }
+  .btn--dark { background: var(--carbon-ink); color: var(--paper-white); }
+  .btn--dark:hover { opacity: 0.86; }
+  .btn--ghost { background: transparent; color: var(--carbon-ink); padding-left: 0; padding-right: 0; }
+  .btn--ghost .arrow { transition: transform .15s ease; }
+  .btn--ghost:hover .arrow { transform: translateX(4px); }
+  .btn.is-copied { color: var(--ember-red); border-color: var(--ember-red); }
+  .btn--filled.is-copied { background: var(--paper-white); color: var(--ember-red); }
+
+  /* Hero right: the setup-prompt card */
+  .hero__prompt {
+    background: var(--paper-white);
+    display: flex; flex-direction: column;
+    padding: 56px clamp(32px, 4vw, 64px);
+    border-left: 1px solid var(--mist);
+  }
+  .promptcard { display: flex; flex-direction: column; height: 100%; }
+  .promptcard__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .promptcard__head .label { font-size: 12px; }
+  .promptcard__head .file { font-family: var(--font-mono); font-size: 12px; color: var(--graphite); }
+  .promptcard pre {
+    margin: 18px 0 0; flex: 1;
+    background: var(--fog); border: 1px solid var(--ash-border); border-radius: var(--radius-md);
+    padding: 22px; overflow: auto;
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; color: var(--slate);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .promptcard__foot { margin-top: 18px; display: flex; align-items: center; gap: 16px; }
+  .promptcard__hint { font-size: 13px; color: var(--graphite); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero__prompt { border-left: 0; border-top: 1px solid var(--mist); }
+  }
+
+  /* ── Generic section ─────────────────────────────────── */
+  section { padding: var(--section-pad) 0; }
+  .band-dark { background: var(--obsidian); color: var(--paper-white); }
+  .band-dark .eyebrow { color: rgba(255,255,255,0.55); }
+  .sec-head { max-width: 760px; }
+  .sec-head h2 { margin: 16px 0 0; font-size: clamp(34px, 4.4vw, 56px); }
+  .sec-head p { margin: 22px 0 0; color: var(--graphite); font-size: 18px; max-width: 60ch; }
+  .band-dark .sec-head p { color: rgba(255,255,255,0.66); }
+  .band-dark h2 { color: var(--paper-white); }
+
+  /* ── Distinction (two columns) ───────────────────────── */
+  .split2 { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mist); border: 1px solid var(--mist); border-radius: var(--radius-md); overflow: hidden; }
+  .split2 > div { background: var(--paper-white); padding: 40px; }
+  .split2 .kicker { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 9px; height: 9px; border-radius: var(--radius-full); flex: none; background: var(--carbon-ink); }
+  .dot--hollow { background: transparent; border: 1.5px solid var(--carbon-ink); }
+  .split2 h3 { margin: 18px 0 0; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 27px; letter-spacing: -0.01em; }
+  .split2 p { margin: 12px 0 0; color: var(--slate); font-size: 16px; }
+  .split2 .surfaces { margin: 22px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--graphite); line-height: 1.8; }
+  @media (max-width: 760px) { .split2 { grid-template-columns: 1fr; } }
+
+  /* ── Prompt routes (2x2 on dark) ─────────────────────── */
+  .routes { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.16); border-radius: var(--radius-md); overflow: hidden; }
+  .route { background: var(--obsidian); padding: 36px; }
+  .route__n { font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.45); }
+  .route h3 { margin: 14px 0 0; font-family: var(--font-display); font-style: italic; font-size: 30px; font-weight: 400; color: var(--paper-white); }
+  .route .q { margin: 14px 0 0; color: rgba(255,255,255,0.82); font-size: 15px; font-style: italic; }
+  .route .job { margin: 12px 0 0; color: rgba(255,255,255,0.6); font-size: 14.5px; }
+  .route .job b { color: rgba(255,255,255,0.85); font-weight: 600; }
+  .route__copy {
+    margin-top: 22px;
+    font-family: var(--font-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; font-size: 12px;
+    background: transparent; color: var(--paper-white);
+    border: 1px solid rgba(255,255,255,0.34); border-radius: var(--radius-sm);
+    padding: 10px 16px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .route__copy:hover { border-color: var(--paper-white); }
+  .route__copy::before { content: "❐"; font-size: 13px; line-height: 1; opacity: 0.7; }
+  .route__copy.is-copied { color: var(--ember-red); border-color: var(--ember-red); }
+  .route__copy.is-copied::before { content: "✓"; opacity: 1; }
+  @media (max-width: 760px) { .routes { grid-template-columns: 1fr; } }
+
+  /* ── Weight classes (stepped rows) ───────────────────── */
+  .weights { margin-top: 48px; border-top: 1px solid var(--mist); }
+  .wrow { display: grid; grid-template-columns: 120px 1fr 280px; gap: 32px; align-items: baseline; padding: 28px 4px; border-bottom: 1px solid var(--mist); }
+  .wrow__lvl { font-family: var(--font-display); font-style: italic; font-size: 34px; }
+  .wrow__lvl small { display:block; font-family: var(--font-label); font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; color: var(--graphite); margin-top: 4px; }
+  .wrow__name { font-weight: 600; font-size: 19px; }
+  .wrow__name span { display: block; font-weight: 400; color: var(--graphite); font-size: 15px; margin-top: 6px; }
+  .wrow__surface { font-family: var(--font-mono); font-size: 12.5px; color: var(--slate); }
+  @media (max-width: 760px) {
+    .wrow { grid-template-columns: 1fr; gap: 10px; }
+    .wrow__lvl { font-size: 28px; }
+  }
+
+  /* ── Manifesto spine (dark) ──────────────────────────── */
+  .manifesto { text-align: center; }
+  .manifesto .eyebrow { color: rgba(255,255,255,0.5); }
+  .spine { margin: 28px auto 0; max-width: 16ch; font-size: clamp(34px, 4.6vw, 60px); color: var(--paper-white); }
+  .spine .sep { color: rgba(255,255,255,0.38); font-style: normal; }
+  .manifesto .note { margin: 28px auto 0; max-width: 52ch; color: rgba(255,255,255,0.6); font-size: 16px; }
+
+  /* ── Setup steps ─────────────────────────────────────── */
+  .steps { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--mist); border: 1px solid var(--mist); border-radius: var(--radius-md); overflow: hidden; }
+  .step { background: var(--paper-white); padding: 36px; }
+  .step__n { font-family: var(--font-mono); font-size: 12px; color: var(--graphite); }
+  .step h3 { margin: 14px 0 0; font-size: 18px; font-weight: 600; }
+  .step p { margin: 10px 0 0; color: var(--slate); font-size: 15px; }
+  .step code { font-family: var(--font-mono); font-size: 12.5px; background: var(--fog); padding: 1px 5px; border-radius: 3px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .setup__foot { margin-top: 40px; }
+
+  /* ── Footer ──────────────────────────────────────────── */
+  .footer { background: var(--carbon-ink); color: rgba(255,255,255,0.7); padding: 72px 0 40px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  .footer h4 { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; color: var(--paper-white); margin: 0 0 18px; }
+  .footer__links a { display: block; padding: 6px 0; color: rgba(255,255,255,0.7); font-size: 14px; transition: color .15s ease; }
+  .footer__links a:hover { color: var(--paper-white); }
+  .footer__brand .display { font-size: 30px; color: var(--paper-white); }
+  .footer__brand p { margin: 14px 0 0; max-width: 32ch; font-size: 14px; line-height: 1.6; }
+  .footer__bar { max-width: var(--maxw); margin: 56px auto 0; padding: 24px 32px 0; border-top: 1px solid rgba(255,255,255,0.15); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer__bar span { font-size: 12.5px; color: rgba(255,255,255,0.5); }
+  @media (max-width: 760px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ── Sticky Agent affordance ─────────────────────────── */
+  .agent-fab {
+    position: fixed; right: 22px; bottom: 22px; z-index: 80;
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--carbon-ink); color: var(--paper-white);
+    border: 1px solid var(--carbon-ink); cursor: pointer;
+    padding: 12px 18px; border-radius: var(--radius-full);
+    font-family: var(--font-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px;
+    transition: opacity .15s ease, transform .2s ease;
+  }
+  .agent-fab:hover { opacity: 0.9; }
+  .agent-fab .diamond { width: 9px; height: 9px; background: currentColor; transform: rotate(45deg); }
+  .agent-fab.is-copied { color: var(--ember-red); border-color: var(--ember-red); }
+  @media (prefers-reduced-motion: reduce) { .agent-fab { transition: none; } }
+
+  /* ── Load reveal ─────────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.6,.2,1) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none; opacity: 1; transform: none; }
+  }
+
+  :focus-visible { outline: 2px solid var(--ember-red); outline-offset: 2px; }
+
+  /* ── Mobile spacing ──────────────────────────────────── */
+  @media (max-width: 760px) {
+    :root { --section-pad: 64px; }
+    .wrap { padding: 0 20px; }
+    .nav__inner { padding: 0 20px; height: 60px; }
+    .brand__name { font-size: 12.5px; letter-spacing: 0.08em; }
+    .nav__cta { padding: 8px 13px; }
+    .announce .label { font-size: 10.5px; letter-spacing: 0.08em; }
+    .agent-fab { right: 16px; bottom: 16px; }
+  }
+  @media (max-width: 600px) {
+    .brand__name span { display: none; }
+  }
+</style>
+</head>
+
+<body>
+<!--
+  CANONICAL SOURCE: README.md (Copy Setup Prompt) and docs/standard.md.
+  The setup prompt and prompt-route copy on this page are mirrored from the
+  markdown. Edit the markdown first, then update this page to match. Do not let
+  the two silently diverge.
+-->
+
+<!-- Announcement -->
+<div class="announce">
+  <span class="label">Agent Mode &nbsp;·&nbsp; a context layer for your agent &nbsp;·&nbsp; <a href="https://github.com/matthewubundi/ubundi-agent-mode">View on GitHub</a></span>
+</div>
+
+<!-- Nav -->
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Ubundi Agent Mode home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Ubundi <span>/ Agent Mode</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__plain label" href="#distinction">Distinction</a>
+      <a class="nav__plain label" href="#routes">Routes</a>
+      <a class="nav__plain label" href="#weights">Weights</a>
+      <a class="nav__cta label" href="#setup">Set it up</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="hero__text">
+    <span class="eyebrow reveal d1">Ubundi Agent Mode</span>
+    <h1 class="display reveal d2">Give your agent the <em>context</em>, not just the document.</h1>
+    <p class="hero__sub reveal d3">A standard for making information surfaces readable by humans and usable by agents. Hand your agent the artifact <em>plus</em> its Agent Mode layer — and get a better answer than from the artifact alone.</p>
+    <div class="hero__actions reveal d4">
+      <button class="btn btn--filled" data-copy="setup-prompt">Copy setup prompt</button>
+      <a class="btn btn--outline" href="#distinction">See how it works</a>
+    </div>
+  </div>
+
+  <div class="hero__prompt">
+    <div class="promptcard">
+      <div class="promptcard__head">
+        <span class="label">Setup prompt</span>
+        <span class="file">README.md</span>
+      </div>
+      <pre id="setup-prompt">You are helping me make an information surface context-readable for agents using Ubundi Agent Mode.
+
+Use this repo as your setup guide:
+https://github.com/matthewubundi/ubundi-agent-mode
+
+Read first:
+- README.md
+- AGENTS.md
+- docs/standard.md
+- docs/format-guide.md
+- templates/agent-card.md
+- templates/sidecar.agent.md
+- checklists/agent-mode-readiness.md
+
+If the target is an implementation repo, keep root AGENTS.md for coding-agent behavior and put the context Agent Mode layer under docs/meta/agent-mode/ or the nearest docs/source surface.
+
+If the target is a PDF, article, company document, source pack, or informational repo, choose the smallest useful Agent Mode layer: Agent Card, sidecar, or companion workflow kit.
+
+If you cannot access this repo directly, say so and tell me to paste README.md, docs/standard.md, and the one template that matches my target — do not guess the standard from memory.
+
+Start by giving me:
+1. the cleanest version of what the target artifact is for;
+2. which Agent Mode weight class it needs and why;
+3. the exact files or sections you would add;
+4. the source/freshness and privacy boundaries to preserve;
+5. one implementation prompt I should run next.</pre>
+      <div class="promptcard__foot">
+        <button class="btn btn--dark" data-copy="setup-prompt">Copy</button>
+        <span class="promptcard__hint">Paste into Claude, Codex, or any agent.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Distinction -->
+<section id="distinction">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The core distinction</span>
+      <h2 class="display">Two kinds of “agent-readable.”</h2>
+      <p>A repo can be perfectly safe for a coding agent to edit and still be useless as context for a reader’s agent. Agent Mode is about the second kind.</p>
+    </div>
+    <div class="split2">
+      <div>
+        <div class="kicker"><span class="dot dot--hollow" aria-hidden="true"></span><span class="label">Coding-agent-readable</span></div>
+        <h3>Change the repo safely.</h3>
+        <p>Helps Codex, Claude, or another coding agent edit a codebase without breaking it.</p>
+        <div class="surfaces">AGENTS.md · CLAUDE.md<br>commands · architecture<br>tests · branch rules</div>
+      </div>
+      <div>
+        <div class="kicker"><span class="dot" aria-hidden="true"></span><span class="label">Context-agent-readable</span></div>
+        <h3>Understand the meaning.</h3>
+        <p>Helps a reader’s agent extract, verify, apply, and question what an artifact actually says.</p>
+        <div class="surfaces">Agent Card · sidecar<br>companion kit · claim map<br>source/freshness map · prompt routes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Prompt routes -->
+<section id="routes" class="band-dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Standard prompt routes</span>
+      <h2 class="display">Four ways in.</h2>
+      <p>Every Agent Mode surface supports at least these four routes — so a reader can ask the question they actually have.</p>
+    </div>
+    <div class="routes">
+      <div class="route">
+        <span class="route__n">01 / Understand</span>
+        <h3>What is the cleanest version of this?</h3>
+        <p class="job"><b>Agent job:</b> extract claims, decisions, affected owners, and current implications.</p>
+        <button class="route__copy" data-copy="rp-understand">Copy understand prompt</button>
+        <script type="text/plain" id="rp-understand">Use Ubundi Agent Mode as your operating frame. Give me the cleanest version of what my target artifact is for, which Agent Mode weight class (L1–L4) it needs and why, and the three files in this repo that matter most for setting it up.</script>
+      </div>
+      <div class="route">
+        <span class="route__n">02 / Evidence</span>
+        <h3>What supports this, and what’s uncertain?</h3>
+        <p class="job"><b>Agent job:</b> list the claims, let the reader pick one, then audit sources, freshness, and the strongest open question.</p>
+        <button class="route__copy" data-copy="rp-evidence">Copy evidence prompt</button>
+        <script type="text/plain" id="rp-evidence">List the claims this standard makes as a short numbered list, one line each. Stop and ask me which claim I want to inspect. Once I pick, audit only that claim: what supports it, what is stale or missing, and the strongest unresolved question. Do not pull in every source before I choose.</script>
+      </div>
+      <div class="route">
+        <span class="route__n">03 / Apply</span>
+        <h3>What should change in my work?</h3>
+        <p class="job"><b>Agent job:</b> produce role-specific tasks, doc updates, context deltas, and workflow changes.</p>
+        <button class="route__copy" data-copy="rp-apply">Copy apply prompt</button>
+        <script type="text/plain" id="rp-apply">Apply Ubundi Agent Mode to my artifact. Inspect what I have first if you can access it. Then give me the exact files or sections to add, the source/freshness and privacy boundaries to preserve, and one implementation prompt I should run next.</script>
+      </div>
+      <div class="route">
+        <span class="route__n">04 / Object</span>
+        <h3>What might be wrong or risky?</h3>
+        <p class="job"><b>Agent job:</b> steelman objections, name failure modes, and propose review criteria.</p>
+        <button class="route__copy" data-copy="rp-object">Copy object prompt</button>
+        <script type="text/plain" id="rp-object">Steelman the strongest objection to adding an Agent Mode layer to my artifact. Then tell me what would make the layer not worth it, and the smallest version that would still pay off.</script>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Weight classes -->
+<section id="weights">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Weight classes</span>
+      <h2 class="display">Start small. Promote only when reuse earns it.</h2>
+      <p>Default to the lightest layer. Most surfaces never need more than an inline card.</p>
+    </div>
+    <div class="weights">
+      <div class="wrow">
+        <div class="wrow__lvl">01<small>Default</small></div>
+        <div class="wrow__name">Agent Card<span>Ordinary important updates and docs — a single inline section.</span></div>
+        <div class="wrow__surface">## Agent Card</div>
+      </div>
+      <div class="wrow">
+        <div class="wrow__lvl">02</div>
+        <div class="wrow__name">Sidecar<span>Reusable or higher-stakes docs that should stay clean.</span></div>
+        <div class="wrow__surface">document-name.agent.md</div>
+      </div>
+      <div class="wrow">
+        <div class="wrow__lvl">03</div>
+        <div class="wrow__name">Companion Kit<span>Strategy shifts, source packs, onboarding, public articles.</span></div>
+        <div class="wrow__surface">README · claims · prompts/<br>sources · review</div>
+      </div>
+      <div class="wrow">
+        <div class="wrow__lvl">04</div>
+        <div class="wrow__name">Skill / Runbook<span>Repeatable agent behavior derived from the context.</span></div>
+        <div class="wrow__surface">SKILL.md</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Manifesto -->
+<section class="band-dark manifesto">
+  <div class="wrap">
+    <span class="eyebrow">The spine</span>
+    <p class="spine display">A human frames <span class="sep">·</span> the agent executes <span class="sep">·</span> an expert reviews <span class="sep">·</span> the learning compounds.</p>
+    <p class="note">Every layer in the standard exists to make some part of that loop faster or safer — and to keep the context that compounds.</p>
+  </div>
+</section>
+
+<!-- Setup -->
+<section id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Set it up</span>
+      <h2 class="display">Three moves to add Agent Mode.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step__n">Step 01</span>
+        <h3>Point an agent at the repo</h3>
+        <p>Paste the setup prompt into Claude or Codex with a link to <code>ubundi-agent-mode</code>.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">Step 02</span>
+        <h3>Pick the weight class</h3>
+        <p>Let it choose the smallest useful layer for your artifact — card, sidecar, or kit.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">Step 03</span>
+        <h3>Keep the boundaries</h3>
+        <p>Preserve source, freshness, and privacy lines. Run <code>checklists/agent-mode-readiness.md</code>.</p>
+      </div>
+    </div>
+    <div class="setup__foot">
+      <button class="btn btn--dark" data-copy="setup-prompt">Copy setup prompt</button>
+      &nbsp;&nbsp;
+      <a class="btn btn--ghost" href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/docs/standard.md">Read the standard <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="display">Ubundi Agent Mode</div>
+        <p>A standard for context that travels — built so a reader’s agent returns a better, more source-aware answer than the artifact alone.</p>
+      </div>
+      <div>
+        <h4>The standard</h4>
+        <div class="footer__links">
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/docs/standard.md">Standard</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/docs/format-guide.md">Format guide</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/docs/ubundi-rollout-map.md">Rollout map</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/checklists/agent-mode-readiness.md">Readiness checklist</a>
+        </div>
+      </div>
+      <div>
+        <h4>This repo, dogfooded</h4>
+        <div class="footer__links">
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/claims.md">Claims</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/prompts/starter-prompts.md">Starter prompts</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/prompts/objections-and-responses.md">Objections</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/review.md">Review</a>
+        </div>
+      </div>
+      <div>
+        <h4>Templates</h4>
+        <div class="footer__links">
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/tree/main/templates">All templates</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode/blob/main/examples/first-motive-pilot.md">Reference implementation</a>
+          <a href="https://github.com/matthewubundi/ubundi-agent-mode">GitHub repo</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <span>MIT Licensed · © 2026 Ubundi</span>
+      <span>Pattern inspired by <a href="https://every.to/p/after-automation" style="border-bottom:1px solid rgba(255,255,255,0.4)">Every — “After Automation”</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Agent affordance -->
+<button class="agent-fab" data-copy="setup-prompt" aria-label="Copy the Agent Mode setup prompt">
+  <span class="diamond" aria-hidden="true"></span>
+  <span class="agent-fab__txt">Agent</span>
+</button>
+
+<script>
+  (function () {
+    "use strict";
+
+    function flash(btn) {
+      var txtEl = btn.querySelector(".agent-fab__txt");
+      if (!btn.hasAttribute("data-label")) {
+        btn.setAttribute("data-label", txtEl ? txtEl.textContent : btn.textContent);
+      }
+      btn.classList.add("is-copied");
+      if (txtEl) { txtEl.textContent = "Copied"; } else { btn.textContent = "Copied"; }
+      setTimeout(function () {
+        btn.classList.remove("is-copied");
+        var original = btn.getAttribute("data-label");
+        if (txtEl) { txtEl.textContent = original; } else { btn.textContent = original; }
+      }, 1600);
+    }
+
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copy(btn) {
+      var id = btn.getAttribute("data-copy");
+      var el = id ? document.getElementById(id) : null;
+      var text = el ? el.textContent.trim() : "";
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash(btn); }).catch(function () { fallback(text); flash(btn); });
+      } else { fallback(text); flash(btn); }
+    }
+
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () { copy(btn); });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -85,6 +85,7 @@ Requirements:
 - Sticky or otherwise reachable while reading.
 - Does not overlap primary controls.
 - Respects existing auth and privacy boundaries.
+- Any setup prompt or starter prompt shown on the page is one-click copyable (a `Copy` button per prompt, copying the exact text from a single in-page source), like Every's Agent Mode page.
 
 Use a Human/Agent toggle only if the UI truly has two rendering modes. Otherwise use a single `Agent` affordance that opens the Agent Mode screen.
 

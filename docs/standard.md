@@ -121,6 +121,8 @@ The root `AGENTS.md` stays the coding and editing contract. It can point to `doc
 
 If the repo has a frontend, docs site, or field guide, Agent Mode should also be discoverable from the human UI. Add a minimal persistent `Agent` affordance to the shared shell: a small sticky/floating button or navbar item with an agent icon, accessible label, and link to the Agent Mode page. It should feel quiet, always reachable while reading, and not like a marketing CTA.
 
+**Copyable prompts.** If the frontend displays the setup prompt or any starter/role prompts, each one must be one-click copyable — a `Copy` button per prompt that puts the exact prompt on the clipboard, the way Every's Agent Mode page does. A reader should never have to hand-select prompt text. Copy the full prompt from a single in-page source (so it cannot drift from what is shown), and confirm the copy (e.g. a brief "Copied" state).
+
 ## When To Use It
 
 Use Ubundi Agent Mode for information surfaces that future humans or agents will need to understand, reuse, or act on.
@@ -203,6 +205,7 @@ Before treating a document as Agent Mode ready, check:
 - Is the Agent Mode layer smaller and more navigable than the full artifact?
 - In implementation repos, does root `AGENTS.md` stay separate from the context layer?
 - If there is a frontend or docs site, is Agent Mode visible from normal reading pages?
+- If the frontend shows the setup prompt or starter prompts, is each one one-click copyable?
 
 ## Failure Modes
 
@@ -218,6 +221,7 @@ Avoid:
 - shipping a public or external-reaching setup prompt with no fallback for when the agent cannot reach the source;
 - routing current-state questions to a live source the intended agents genuinely cannot reach, without saying so;
 - duplicating the setup prompt across markdown and a web page so the two drift;
+- showing prompts on a frontend that a reader has to hand-select instead of copy with one click;
 - calling generic summaries "Agent Mode."
 
 The value is changed action, better review, and context that compounds.

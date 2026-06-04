@@ -25,6 +25,14 @@
         border-radius: 8px;
         overflow-wrap: anywhere;
       }
+      .prompt { position: relative; }
+      .copy-btn {
+        font: inherit; font-size: 13px; cursor: pointer;
+        margin: 8px 0 0; padding: 8px 14px;
+        background: transparent; color: inherit;
+        border: 1px solid currentColor; border-radius: 4px;
+      }
+      .copy-btn:hover { opacity: 0.7; }
     </style>
   </head>
   <body>
@@ -48,7 +56,8 @@
         <li><code>docs/meta/agent-mode/review.md</code></li>
       </ol>
       <h2>Setup Prompt</h2>
-      <pre>You are helping me read and use this repo's context.
+      <div class="prompt">
+        <pre id="setup-prompt">You are helping me read and use this repo's context.
 
 Use docs/meta/agent-mode/ as your operating frame. Do not answer from the repo tree alone, and do not treat root AGENTS.md as the whole context layer.
 
@@ -57,6 +66,31 @@ Start by giving me:
 2. the docs that matter most for understanding it;
 3. what source context is fresh, stale, missing, or approval-gated;
 4. one prompt I should run next.</pre>
+        <!-- Every-style: each shown prompt is one-click copyable. Copy from the
+             single in-page source above so the button text cannot drift. Repeat
+             this prompt + button pair for each starter/role prompt you display. -->
+        <button class="copy-btn" data-copy="setup-prompt">Copy setup prompt</button>
+      </div>
     </main>
+    <script>
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(btn.getAttribute("data-copy"));
+          var text = el ? el.textContent.trim() : "";
+          if (!text) return;
+          var label = btn.textContent;
+          function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = label; }, 1500); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else {
+            var ta = document.createElement("textarea"); ta.value = text;
+            ta.style.position = "absolute"; ta.style.left = "-9999px";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta); done();
+          }
+        });
+      });
+    </script>
   </body>
 </html>

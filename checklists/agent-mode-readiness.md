@@ -37,6 +37,7 @@ Use this before calling an artifact Agent Mode ready.
 - [ ] Repeated or high-stakes use justifies any sidecar or companion kit.
 - [ ] If this is an implementation repo, root `AGENTS.md` is not treated as the whole Agent Mode surface.
 - [ ] If this is a frontend/docs site, a minimal `Agent` affordance makes the Agent Mode page reachable from normal reading pages. A home tile or one-off link is discovery only; for reach-while-reading, use a sticky affordance or a nav item that renders on every reading page.
+- [ ] If the frontend displays the setup prompt or any starter/role prompts, each one is one-click copyable (a `Copy` button per prompt that copies the exact text from a single in-page source), the way Every's page is — not hand-selected text.
 
 ## Review
 

@@ -64,6 +64,8 @@ Shared context updates are proposals until approved by the responsible human or 
 
 ## Editing This Repo
 
+Before any frontend/HTML work (the Agent Mode site `index.html`, the implementation-repo web template, or any new page), read [DESIGN.MD](DESIGN.MD) and follow its tokens and rules. If a request conflicts with it, surface the conflict before editing; if a new pattern is genuinely needed, say why DESIGN.MD does not cover it and add the rule.
+
 When adding templates or guidance:
 
 - Keep instructions concise and agent-facing.

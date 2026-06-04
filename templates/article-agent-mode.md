@@ -52,6 +52,8 @@ Start by giving me:
 
 ## Prompt Routes
 
+Put each route's runnable prompt in its own fenced block. When this page is rendered as a website (not just read as markdown), every prompt here and the setup prompt above must be one-click copyable — a `Copy` button per prompt, like Every's Agent Mode page — copying the exact text from a single in-page source.
+
 ### Understand
 
 ### Evidence
