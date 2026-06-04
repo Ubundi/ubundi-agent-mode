@@ -35,6 +35,16 @@ Good targets:
 
 Do not treat a whole implementation repo as Agent Mode just because agents can code in it. For implementation repos, keep coding-agent instructions in `AGENTS.md` / `CLAUDE.md`, and apply Agent Mode only to the informational docs that a reader's agent should be able to understand.
 
+## Audience, Access, and Exposure
+
+Infer these from where the layer lives, and assume the context the surface implies. Context is needed and should be assumed — over-hedging is its own failure. Do not add fallbacks, disclaimers, or "if you cannot reach this" caveats for access the intended audience plainly has.
+
+- **Intended agents and access.** Read them off the surface. An internal repo or internal docs site assumes internal readers whose agents have repo access — build for that and do not caveat it. Only add explicit no-access handling when the surface genuinely reaches agents that may lack access: public articles, public companion repos, or live data behind a system that even an authorized reader's agent cannot call without credentials.
+- **Setup-prompt fallback.** Include a graceful fallback (say so, name what to paste, do not guess) for surfaces that can reach agents without access. For a strictly internal surface where access is assured, a fallback is optional, not required.
+- **Exposure.** Classify the surface public, internal, or private, and keep the layer inside that class. An internal surface can name internal and client context freely; the boundary that still matters is external-facing output — the agent should not reproduce client names, costs, or commercial detail in anything that leaves the approved boundary. Agent Mode concentrates a surface's meaning into a few highly extractable files, so the layer's exposure class is the whole story's exposure class.
+
+Every needed a setup-prompt fallback and a public-reader framing because its surface was public. A private internal repo does not — assume the access its readers have, and keep the always-true rule: do not answer from the artifact alone.
+
 ## Source Basis
 
 Every's `After Automation` companion repo is the model to adapt, not copy wholesale. It gives the reader's agent:
@@ -79,6 +89,7 @@ The README should include a copy-paste setup prompt that tells the reader's agen
 - not to answer from the human artifact alone;
 - to read source maps or deeper source material only when the reader asks for evidence, citations, freshness, or source work;
 - when to inspect the reader's available workspace before interviewing them;
+- a fallback for when the agent cannot access the repo, source, or live data: say so and name the smallest set of files to paste, rather than guessing;
 - what first response to return.
 
 For implementation repos, use this shape instead:
@@ -199,6 +210,10 @@ Avoid:
 - making every note a Level 3 companion kit;
 - removing uncertainty to make the artifact sound smoother;
 - letting public-facing Agent Mode leak private company context;
+- ignoring the surface's audience, access, and exposure — or the opposite, hedging for access the audience plainly has;
+- shipping a public or external-reaching setup prompt with no fallback for when the agent cannot reach the source;
+- routing current-state questions to a live source the intended agents genuinely cannot reach, without saying so;
+- duplicating the setup prompt across markdown and a web page so the two drift;
 - calling generic summaries "Agent Mode."
 
 The value is changed action, better review, and context that compounds.

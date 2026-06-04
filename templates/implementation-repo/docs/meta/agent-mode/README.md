@@ -2,6 +2,9 @@
 
 This Agent Mode kit helps a reader's agent understand and use the repo's informational context. It is separate from root `AGENTS.md`, which is for safe code editing.
 
+- Intended agents / access assumed (infer from the surface — an internal repo assumes readers' agents have repo access):
+- Exposure (public / internal / private):
+
 ## Read First
 
 1. Repository README.

@@ -77,6 +77,8 @@ You are helping me read and use this Ubundi GitHub context surface:
 
 Use the Agent Mode files as your operating frame. Start with README.md and the listed read-first files. Do not answer from the repo tree alone, and do not treat root AGENTS.md coding instructions as the whole context layer.
 
+If you cannot access the repo or its live data surfaces, say so and tell me the smallest set of files to paste. Do not guess current-state answers.
+
 Start by giving me:
 1. the cleanest version of the core claim or purpose;
 2. the files that matter most for understanding the context;
@@ -121,7 +123,9 @@ Jobs:
 
 Do not call the whole repo Agent Mode just because agents can code in it. Agent Mode lives where context lives.
 
-If live values live outside markdown, route agents to the live source instead of copying unstable values into the companion kit.
+If live values live outside markdown, route agents to the live source instead of copying unstable values into the companion kit. Assume the intended agents can reach that source (an internal repo assumes internal readers' agents have access). Only when they genuinely cannot — a credentialed system, or a public reader's agent — say so instead of falling back to stale markdown.
+
+Keep one canonical home for the setup prompt and read path. The `docs/meta/agent-mode/README.md` is the source of truth; if `web/agent-mode.html` also shows them, generate it from the README or have it point to the README. Do not maintain two hand-edited copies — they drift.
 
 ## Frontend Discovery Affordance
 
@@ -135,6 +139,8 @@ Add a minimal persistent affordance to the shared frontend shell:
 - Use existing design tokens and icon libraries.
 - Make it keyboard accessible, screen-reader labeled, mobile safe-area aware, and non-overlapping with primary controls.
 - Respect the same auth, privacy, and access boundaries as the page it opens.
+
+A home-page tile or a single nav entry makes Agent Mode *discoverable* but not *persistent*. If the goal is reach-while-reading, use a sticky/floating affordance, or a nav item that renders on every reading page — not only a landing-page tile.
 
 Do not hide Agent Mode only in a footer, README, search index, or deep docs tree. Do not use a large marketing card. Do not show a Human/Agent toggle unless the UI truly has two rendering modes; otherwise use a single `Agent` affordance that opens the Agent Mode screen.
 
@@ -178,6 +184,8 @@ Use the Agent Mode sidecar as your operating frame:
 [sidecar URL or file path]
 
 Do not summarize from the PDF alone. First use the page map, claims, source/freshness notes, objections, and review boundaries.
+
+If you cannot open the PDF or its sidecar, say so and tell me what to paste. Do not guess.
 
 Start by giving me:
 1. the cleanest version of the PDF's core claim;
@@ -276,6 +284,8 @@ Use this Agent Mode companion as your operating frame:
 [Agent Mode URL or companion repo]
 
 Do not answer from the article alone. Start with the companion README, claims, source notes, prompts, objections, and review criteria. Read the full article or sources only when the task needs deeper evidence.
+
+If you cannot access the companion or the article, say so and tell me what to paste. Do not guess.
 
 Start by giving me:
 1. the cleanest version of the article's thesis;

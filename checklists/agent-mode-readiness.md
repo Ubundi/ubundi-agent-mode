@@ -13,6 +13,14 @@ Use this before calling an artifact Agent Mode ready.
 - [ ] Source freshness, staleness, or uncertainty is visible.
 - [ ] Privacy, commercial, customer, or approval boundaries are named.
 
+## Audience, Access, And Exposure
+
+- [ ] The intended agents and their access are inferred from the surface (e.g. internal repo -> internal readers whose agents have repo access). The layer assumes that access rather than caveating it.
+- [ ] Current-state routes are reachable by the intended agents. Where they genuinely are not (public surface, or a credentialed system the reader's agent cannot call), the layer says so.
+- [ ] The surface is classified public, internal, or private; the layer stays in that class and constrains only what crosses into external-facing output.
+- [ ] Public or external-reaching setup prompts include a fallback for inaccessible sources. (Optional for a strictly internal surface where access is assured.)
+- [ ] The setup prompt has one canonical home; any duplicate (e.g. a web page) is generated from it or points to it, so they cannot drift.
+
 ## Prompt Routes
 
 - [ ] Understand route exists.
@@ -28,7 +36,7 @@ Use this before calling an artifact Agent Mode ready.
 - [ ] The Agent Mode layer is smaller and easier to navigate than the full artifact.
 - [ ] Repeated or high-stakes use justifies any sidecar or companion kit.
 - [ ] If this is an implementation repo, root `AGENTS.md` is not treated as the whole Agent Mode surface.
-- [ ] If this is a frontend/docs site, a minimal `Agent` affordance makes the Agent Mode page reachable from normal reading pages.
+- [ ] If this is a frontend/docs site, a minimal `Agent` affordance makes the Agent Mode page reachable from normal reading pages. A home tile or one-off link is discovery only; for reach-while-reading, use a sticky affordance or a nav item that renders on every reading page.
 
 ## Review
 

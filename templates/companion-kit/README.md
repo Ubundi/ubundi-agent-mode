@@ -5,6 +5,8 @@ This companion kit helps a reader's agent understand, inspect, apply, and challe
 - Human artifact:
 - Intended readers:
 - Intended agents:
+- Access assumed (infer from the surface — e.g. internal repo: readers' agents have repo access):
+- Exposure (public / internal / private):
 
 ## Read First
 
