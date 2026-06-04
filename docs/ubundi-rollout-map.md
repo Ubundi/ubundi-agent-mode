@@ -105,7 +105,7 @@ Use a Human/Agent toggle only if the UI truly has two rendering modes. Otherwise
 A teammate can say:
 
 ```text
-Use https://github.com/matthewubundi/ubundi-agent-mode and set up Agent Mode for this repo/doc/article.
+Use https://github.com/Ubundi/ubundi-agent-mode and set up Agent Mode for this repo/doc/article.
 ```
 
 The agent should then:

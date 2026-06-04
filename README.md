@@ -50,6 +50,9 @@ Paste this into an agent when you want it to understand Agent Mode from this rep
 ```text
 You are reading the Ubundi Agent Mode repo as the Agent Mode context surface for Agent Mode itself.
 
+Use this GitHub repo:
+https://github.com/Ubundi/ubundi-agent-mode
+
 Use the repo to understand:
 - what Agent Mode is;
 - why it exists;
@@ -92,7 +95,7 @@ Paste this into an agent after it understands Agent Mode, or when you already kn
 You are helping me make an information surface context-readable for agents using Ubundi Agent Mode.
 
 Use this repo as the context source for Agent Mode:
-https://github.com/matthewubundi/ubundi-agent-mode
+https://github.com/Ubundi/ubundi-agent-mode
 
 Read first:
 - README.md
