@@ -4,7 +4,7 @@
 
 Ubundi Agent Mode is a standard for making important information surfaces context-readable to agents while keeping them useful to humans.
 
-The document, article, source pack, project page, docs folder, or information repo stays human-readable first: clear prose, context, decisions, sources, owners, and next actions. Agent Mode adds a small operating layer so a reader's agent can understand what the surface is for, which sources matter, which prompts to run, what review loop applies, and what must not be updated or shared without approval.
+The document, article, source pack, project page, docs folder, deck, work paper, or information repo stays human-readable first: clear prose, context, decisions, sources, owners, and next actions. Agent Mode adds a small operating layer so a reader's agent can understand what the surface is for, which sources matter, which prompts to run, what review loop applies, and what must not be updated or shared without approval.
 
 The goal is not to make humans write for agents. The goal is to make valuable human context easier for agents to retrieve, apply, stress-test, and compound.
 
@@ -17,7 +17,7 @@ There are two different meanings of "agent-readable." Ubundi Agent Mode is mainl
 | Type | Job | Typical Surface |
 |---|---|---|
 | Coding-agent-readable | Helps Codex, Claude, or another coding agent safely change the repo. | `AGENTS.md`, `CLAUDE.md`, exact commands, architecture notes, tests, branch rules. |
-| Context-agent-readable | Helps a reader's agent extract, verify, apply, and question the context in a document, article, source pack, project page, docs folder, or informational GitHub repo. | Agent Card, `*.agent.md` sidecar, companion workflow kit, claim map, source/freshness map, prompt routes. |
+| Context-agent-readable | Helps a reader's agent extract, verify, apply, and question the context in a document, article, source pack, project page, docs folder, deck, work paper, or informational GitHub repo. | Agent Card, `*.agent.md` sidecar, companion workflow kit, claim map, source/freshness map, prompt routes. |
 
 Both matter, but they are not the same product. A repo can be coding-agent-readable while still being weak as context for an employee's agent, a customer's agent, or a public reader's agent.
 
@@ -33,7 +33,7 @@ Good targets:
 - docs-only repos;
 - `docs/` folders, source packs, READMEs, project pages, and research notes inside implementation repos;
 - public/internal pages that explain a product, thesis, system, workflow, or decision;
-- PDFs, company documents, work papers, onboarding docs, and decision memos.
+- PDFs, decks, company documents, work papers, onboarding docs, and decision memos.
 
 Do not treat a whole implementation repo as Agent Mode just because agents can code in it. For implementation repos, keep coding-agent instructions in `AGENTS.md` / `CLAUDE.md`, and apply Agent Mode only to the informational docs that a reader's agent should be able to understand.
 
@@ -131,7 +131,7 @@ Use Ubundi Agent Mode for information surfaces that future humans or agents will
 
 Good candidates:
 
-- public or internal Ubundi articles where a reader may ask their own agent to understand, challenge, or apply the piece;
+- public or internal articles where a reader may ask their own agent to understand, challenge, or apply the piece;
 - internal product or project repos with strategy, architecture, data-engine, source-pack, and project-status docs;
 - company-agent current-state summaries, route packets, decision surfaces, and context-pack updates;
 - research briefs, evidence audits, vendor/source triage, and technical synthesis;
@@ -170,7 +170,7 @@ Each Agent Mode surface should support at least these four routes:
 | Apply | What should change in my work? | Produce role-specific tasks, doc updates, context deltas, and workflow changes. |
 | Object | What might be wrong or risky? | Steelman objections, name failure modes, and propose review/eval criteria. Add at least one concern the layer has not already pre-listed (independent objection, below). |
 
-For Ubundi, add role-specific routes when useful:
+For Ubundi or another organization, add role-specific routes when useful:
 
 - Executive mode: decision needed, risks, current status, options, and next action.
 - Operator mode: workflows, owners, checklists, and handoffs that should change.
@@ -194,7 +194,7 @@ The objections file primes the agent with pre-listed objections, so an Object an
 
 ## Agent Use Rule
 
-When an agent reads an Ubundi long-form update, work paper, source pack, project note, or company document:
+When an agent reads a long-form update, work paper, source pack, project note, or company document:
 
 1. Read the human document first.
 2. Look for an inline `## Agent Card`.

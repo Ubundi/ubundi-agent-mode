@@ -32,7 +32,7 @@ An answer that uses this repo should:
 - [x] Objections are first-class (`prompts/objections-and-responses.md`).
 - [x] Source basis and attribution are explicit (`sources/`).
 - [x] Audience/access/exposure guidance exists (`docs/standard.md`).
-- [x] A reference implementation is pointed to (`examples/reference-implementation.md`).
+- [x] Internal implementation background is documented without requiring public readers to inspect private material (`examples/reference-implementation.md`).
 - [ ] Per-artifact claim *content* is, by nature, supplied by each implementer — not something the standard repo can pre-fill.
 
 See `checklists/agent-mode-readiness.md` for the general per-artifact checklist.

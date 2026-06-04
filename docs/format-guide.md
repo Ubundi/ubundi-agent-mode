@@ -4,7 +4,7 @@
 
 Agent Mode works when it gives a reader's agent more than a document. It gives the agent a companion operating layer: setup prompt, read-first path, claim map, evidence routes, objections, workflow examples, and source boundaries.
 
-Use this guide for GitHub repos, implementation-repo docs, PDFs, company documents, and articles.
+Use this guide for GitHub repos, implementation-repo docs, PDFs, decks, company documents, articles, source packs, and work papers.
 
 ## Shared Requirements
 
@@ -33,10 +33,13 @@ Required pieces:
 | Informational GitHub repo or companion repo | Level 3 companion workflow kit | The repo mainly carries context, article support, source packs, or docs. |
 | Implementation GitHub repo with important docs | `docs/meta/agent-mode/README.md`, `docs/agent-mode.md`, or `docs/INDEX.agent.md` plus normal root `AGENTS.md` | Agents need to understand repo meaning, but root `AGENTS.md` remains the coding contract. |
 | PDF | `.agent.md` sidecar or linked companion kit | The PDF should stay polished for humans, but agents need page maps, claims, and source boundaries. |
+| Deck, proposal, or packet | `.agent.md` sidecar | The slides should stay presentation-ready, but agents need slide maps, claims, source boundaries, and review prompts. |
 | Company document | Inline `## Agent Card`; sidecar for high-stakes docs | Google Docs, Word docs, memos, strategy docs, onboarding docs, updates, and decision surfaces. |
 | Public or internal article | Agent Mode page or companion repo | A reader may bring their own agent and should get better context than from article prose alone. |
 
 Default to the smallest useful layer. Promote only when repeated use earns the extra surface.
+
+For a quick first decision, use [artifact-chooser.md](artifact-chooser.md).
 
 ## Informational GitHub Repo
 
@@ -72,7 +75,7 @@ The first-run path should usually mirror Every's bounded companion route: README
 ### GitHub Setup Prompt
 
 ```text
-You are helping me read and use this Ubundi GitHub context surface:
+You are helping me read and use this GitHub context surface:
 [repo or docs URL]
 
 Use the Agent Mode files as your operating frame. Start with README.md and the listed read-first files. Do not answer from the repo tree alone, and do not treat root AGENTS.md coding instructions as the whole context layer.
@@ -179,7 +182,7 @@ The sidecar should include:
 ### PDF Setup Prompt
 
 ```text
-You are helping me read and use this Ubundi PDF:
+You are helping me read and use this PDF:
 [PDF URL or file path]
 
 Use the Agent Mode sidecar as your operating frame:
@@ -232,7 +235,7 @@ Default to an inline Agent Card. Use a sidecar when the document is high-stakes,
 ### Company Document Setup Prompt
 
 ```text
-You are helping me read and use this Ubundi document:
+You are helping me read and use this document:
 [document URL or title]
 
 Use its Agent Card or Agent Mode sidecar as your operating frame. If there is no Agent Mode layer, say so and propose the smallest useful Agent Card before giving a confident answer.
@@ -242,6 +245,49 @@ Start by giving me:
 2. who or what workflow is affected;
 3. what evidence is fresh, stale, or missing;
 4. the next action or review question.
+```
+
+## Deck, Proposal, Or Packet Format
+
+Use this for slide decks, proposals, board packets, investor-style packets, meeting handouts, and decision packets.
+
+Keep the deck presentation-ready. Put the agent-operating layer beside it.
+
+```text
+deck-name.pdf or deck-name.pptx
+deck-name.agent.md
+sources/
+  source-map.md
+```
+
+The sidecar should include:
+
+- slide map;
+- core claims, asks, or decisions;
+- source/freshness table;
+- citation and quote boundaries;
+- strongest objections and open questions;
+- prompts for summary, evidence inspection, decision support, and follow-up artifacts;
+- privacy and customer/commercial boundaries.
+
+### Deck Setup Prompt
+
+```text
+You are helping me read and use this deck, proposal, or packet:
+[deck URL or file path]
+
+Use the Agent Mode sidecar as your operating frame:
+[sidecar URL or file path]
+
+Do not answer from the slides alone. First use the slide map, claims, source/freshness notes, objections, and review boundaries.
+
+If you cannot open the deck or its sidecar, say so and tell me what to paste. Do not guess.
+
+Start by giving me:
+1. the deck's core decision, claim, or ask;
+2. the slide ranges that matter most for my goal;
+3. the strongest stale assumption or evidence gap;
+4. one next prompt to run.
 ```
 
 ## Article Format
@@ -279,7 +325,7 @@ article-agent-mode/
 ### Article Setup Prompt
 
 ```text
-You are helping me read and use this Ubundi article:
+You are helping me read and use this article:
 [article URL]
 
 Use this Agent Mode companion as your operating frame:
