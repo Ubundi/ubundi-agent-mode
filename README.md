@@ -57,6 +57,8 @@ If the target is an implementation repo, keep root AGENTS.md for coding-agent be
 
 If the target is a PDF, article, company document, source pack, or informational repo, choose the smallest useful Agent Mode layer: Agent Card, sidecar, or companion workflow kit.
 
+If you cannot access this repo directly, say so and tell me to paste README.md, docs/standard.md, and the one template that matches my target — do not guess the standard from memory.
+
 Start by giving me:
 1. the cleanest version of what the target artifact is for;
 2. which Agent Mode weight class it needs and why;

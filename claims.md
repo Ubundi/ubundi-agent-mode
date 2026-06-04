@@ -1,5 +1,7 @@
 # Claims — Ubundi Agent Mode
 
+**Audience / access / exposure.** This repo is **public** (MIT, public GitHub). Intended agents are any reader's coding or research agent; assume they can clone or be pointed at the repo, and use the README setup prompt's fallback when they cannot. There is no private content and no live-state source here, so every claim below is durable markdown — nothing routes to an external system.
+
 This is the claim map for the standard itself. The repo dogfoods its own Level 3 shape: read this before defending or applying the standard, pick the claim that matters for your question, then check the basis.
 
 | # | Claim | Basis | Freshness | Strongest open question |

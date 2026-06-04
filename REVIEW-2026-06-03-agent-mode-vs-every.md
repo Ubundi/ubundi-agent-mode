@@ -31,6 +31,8 @@ Findings re-verified against the current repo, then **all open/partial Part 1 it
 
 **Resolved since original review (earlier):** the audience/access/exposure gap (now an explicit standard section, encoding the Part 2 lesson backward into the standard) and the First Motive leakage call (example genericized).
 
+**Self-checklist pass (2026-06-04):** the repo was run against its own `checklists/agent-mode-readiness.md`. It now passes — including the audience/access/exposure section, after adding an exposure classification to `claims.md` and an access-fallback to the README setup prompt. The frontend-affordance and live-state items are correctly N/A (no site, no live state).
+
 **Not re-verified this pass:** Part 2 items 4–5 and the smaller notes live in the separate `FirstMotive/first-motive` repo, outside `ubundi-agent-mode`. They were not re-inspected here.
 
 ## The single most important finding
