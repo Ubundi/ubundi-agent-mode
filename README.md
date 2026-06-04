@@ -91,7 +91,7 @@ Most root-level files are not on the Start Here path on purpose. `claims.md`, `p
 
 ## Reference Implementation
 
-An internal Ubundi implementation repo (First Motive) applies this standard end-to-end and is the canonical worked example. The templates here are the distilled, source-safe version of the patterns it proved — red-flags stop-rules, the source-class table, durable-vs-live routing, the persistent `Agent` affordance, and the canonical-source comment that keeps the markdown and web setup prompts in sync. See [examples/first-motive-pilot.md](examples/first-motive-pilot.md). The reference repo is internal: adapt its patterns, do not copy its private content.
+An internal Ubundi implementation repo applies this standard end-to-end and is the canonical worked example. The templates here are the distilled, source-safe version of the patterns it proved — red-flags stop-rules, the source-class table, durable-vs-live routing, the persistent `Agent` affordance, and the canonical-source comment that keeps the markdown and web setup prompts in sync. See [examples/reference-implementation.md](examples/reference-implementation.md). The reference repo is internal: adapt its patterns, do not copy its private content.
 
 ## Source Basis
 

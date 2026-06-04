@@ -130,7 +130,7 @@ Use Ubundi Agent Mode for information surfaces that future humans or agents will
 Good candidates:
 
 - public or internal Ubundi articles where a reader may ask their own agent to understand, challenge, or apply the piece;
-- First Motive strategy, architecture, data-engine, source-pack, and project-status docs;
+- internal product or project repos with strategy, architecture, data-engine, source-pack, and project-status docs;
 - company-agent current-state summaries, route packets, decision surfaces, and context-pack updates;
 - research briefs, evidence audits, vendor/source triage, and technical synthesis;
 - reports, work papers, deck prep, docs, and artifact handbacks;

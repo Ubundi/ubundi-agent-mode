@@ -1,4 +1,4 @@
-# First Motive Pilot Pattern
+# Implementation Repo Reference Pattern
 
 This is the implementation-repo pattern for adding Agent Mode to software repos whose docs carry important context.
 
@@ -40,7 +40,7 @@ If the repo has live state in a database, dashboard, tracker, Slack/canvas, or A
 
 ## Reference Implementation
 
-This pattern is realized end-to-end in an internal Ubundi implementation repo (First Motive). It is the canonical worked example — treat the templates here as the distilled version of what that repo proved. Patterns harvested back into these templates from it:
+This pattern is realized end-to-end in an internal Ubundi implementation repo. It is the canonical worked example — treat the templates here as the distilled version of what that repo proved. Patterns harvested back into these templates from it:
 
 - **Red-flags / stop-rules** in `review.md` (e.g. "answer quotes a cost or owner from markdown when a live source owns it → stop") — the strongest operational guard.
 - **Source-class table** in `sources.md` that splits canonical / reference / working / live sources and says what each owns.
