@@ -2,6 +2,8 @@
 
 Use this companion kit as the operating frame for the human artifact.
 
+If this file is used at the root of a standalone git companion repo, it may be renamed to `AGENTS.md`. Keep one instruction file for the surface; do not maintain both.
+
 ## Read Order
 
 1. `README.md`

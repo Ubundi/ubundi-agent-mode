@@ -20,6 +20,7 @@ Use this before calling an artifact Agent Mode ready.
 - [ ] The surface is classified public, internal, or private; the layer stays in that class and constrains only what crosses into external-facing output.
 - [ ] Public or external-reaching setup prompts include a fallback for inaccessible sources. (Optional for a strictly internal surface where access is assured.)
 - [ ] The setup prompt has one canonical home; any duplicate (e.g. a web page) is generated from it or points to it, so they cannot drift.
+- [ ] The instruction file naming matches the surface: standalone git companion repos use `AGENTS.md`; companion folders or document sets use `agent-instructions.md`; the same surface does not ship both.
 
 ## Prompt Routes
 
@@ -34,6 +35,7 @@ Use this before calling an artifact Agent Mode ready.
 
 - [ ] The chosen weight class is the smallest useful layer.
 - [ ] The Agent Mode layer is smaller and easier to navigate than the full artifact.
+- [ ] The first-run path does not require reading `sources.md`, archives, or deeper evidence before the reader has a concrete evidence/freshness question.
 - [ ] Repeated or high-stakes use justifies any sidecar or companion kit.
 - [ ] If this is an implementation repo, root `AGENTS.md` is not treated as the whole Agent Mode surface.
 - [ ] If this is a frontend/docs site, a minimal `Agent` affordance makes the Agent Mode page reachable from normal reading pages. A home tile or one-off link is discovery only; for reach-while-reading, use a sticky affordance or a nav item that renders on every reading page.

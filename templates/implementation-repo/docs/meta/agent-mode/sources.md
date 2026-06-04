@@ -1,5 +1,7 @@
 # Sources
 
+Use this file after the reader asks for evidence, citations, freshness, source work, or a current-state route. Do not make every first response read all sources.
+
 ## Source Map
 
 | Source | Type | Use for | Freshness rule | Boundary |

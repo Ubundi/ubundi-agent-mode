@@ -15,6 +15,8 @@ Use this when a document, memo, update, work paper, source note, article, or inf
 
 **Sources / freshness:**
 
+**Audience / access / exposure:**
+
 **First prompt to run:**
 
 **Prompts to run:**
@@ -27,4 +29,5 @@ Use this when a document, memo, update, work paper, source note, article, or inf
 - Private notes stay private.
 - Shared context updates are proposals until approved.
 - If source context is stale, missing, or conflicting, say so before answering.
+- Do not copy customer, commercial, or approval-gated details outside the named exposure boundary.
 ```

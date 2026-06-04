@@ -75,7 +75,7 @@ When a Ubundi artifact deserves Level 3 treatment, use an Every-shaped companion
 ```text
 artifact-agent-mode/
   README.md
-  agent-instructions.md
+  AGENTS.md or agent-instructions.md
   claims.md
   prompts/starter-prompts.md
   prompts/objections-and-responses.md
@@ -119,6 +119,8 @@ The root `AGENTS.md` stays the coding and editing contract. It can point to `doc
 
 **Naming default:** use `AGENTS.md` for the agent-instructions file in any git repo, since that is the convention coding agents already look for. Use `agent-instructions.md` only in a non-repo companion folder or document set where there is no coding-agent contract for `AGENTS.md` to be confused with. Pick one per surface; do not ship both.
 
+When copying the companion-kit template into a folder inside another repo, keep `agent-instructions.md` so it does not collide with the host repo's coding contract. When turning that kit into a standalone companion repo, rename the file to `AGENTS.md`, update the README links, and keep the instructions focused on context use rather than code editing.
+
 If the repo has a frontend, docs site, or field guide, Agent Mode should also be discoverable from the human UI. Add a minimal persistent `Agent` affordance to the shared shell: a small sticky/floating button or navbar item with an agent icon, accessible label, and link to the Agent Mode page. It should feel quiet, always reachable while reading, and not like a marketing CTA.
 
 **Copyable prompts.** If the frontend displays the setup prompt or any starter/role prompts, each one must be one-click copyable — a `Copy` button per prompt that puts the exact prompt on the clipboard, the way Every's Agent Mode page does. A reader should never have to hand-select prompt text. Copy the full prompt from a single in-page source (so it cannot drift from what is shown), and confirm the copy (e.g. a brief "Copied" state).
@@ -152,7 +154,7 @@ Skip it for:
 |---|---|---|---|
 | Level 1: Agent Card | Ordinary important updates and docs. | Inline `## Agent Card` section. | Core point, why it matters, changed context, affected workflows/owners, prompts, boundaries. |
 | Level 2: Sidecar | Reusable or higher-stakes docs where the human doc should stay clean. | `document-name.agent.md`. | Agent Card plus claims, source/freshness map, role prompts, review criteria, context-delta rules. |
-| Level 3: Companion Workflow Kit | Strategy shifts, source packs, onboarding, product docs, public articles, or workflows reused across roles. | `README.md`, `agent-instructions.md`, `claims.md`, `prompts/`, `workflows.md`, `sources.md`, `review.md`. | Setup prompt, start-here router, claim map, source notes, objections, workflow examples, review and approval gates. |
+| Level 3: Companion Workflow Kit | Strategy shifts, source packs, onboarding, product docs, public articles, or workflows reused across roles. | `README.md`, `AGENTS.md` or `agent-instructions.md`, `claims.md`, `prompts/`, `workflows.md`, `sources.md`, `review.md`. | Setup prompt, start-here router, claim map, source notes, objections, workflow examples, review and approval gates. |
 | Level 4: Skill / Runbook | Repeatable agent behavior derived from informational context. | `SKILL.md`, repo `AGENTS.md`, or live agent workspace guidance. | Use skill-writing guidance first; keep always-loaded files lean and put procedures in skills/runbooks. |
 
 Default to Level 1. Promote only when repeated use justifies the extra surface.
@@ -182,7 +184,7 @@ When an agent reads an Ubundi long-form update, work paper, source pack, project
 
 1. Read the human document first.
 2. Look for an inline `## Agent Card`.
-3. If there is no card, look for a linked `*.agent.md` sidecar, `docs/agent-mode.md`, `agent-instructions.md`, or companion workflow kit.
+3. If there is no card, look for a linked `*.agent.md` sidecar, `docs/agent-mode.md`, or a companion workflow kit with `AGENTS.md` or `agent-instructions.md`.
 4. If a companion kit exists, start with its read-first files before opening all source material.
 5. Use the Agent Mode layer as the operating frame, not as a replacement for the source.
 6. Check source freshness and boundaries before making current-state claims.

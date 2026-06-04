@@ -17,6 +17,8 @@ Paste this into a company document when the doc should be quickly usable by a re
 
 **Sources / freshness:**
 
+**Audience / access / exposure:**
+
 **What an agent should do first:**
 
 **Prompts to run:**
@@ -30,4 +32,5 @@ Paste this into a company document when the doc should be quickly usable by a re
 - Do not treat this as approval to update shared company context unless the responsible human says so.
 - Do not carry private notes, customer-sensitive details, or commercial details outside their approved boundary.
 - If the document conflicts with a newer source, say so before answering.
+- Route changing status, owner, date, cost, or count values to the live source when one exists.
 ```

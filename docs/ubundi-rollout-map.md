@@ -43,7 +43,7 @@ Apply Agent Mode first where context is valuable, reused, and easy to misunderst
 |---|---|---|
 | Public article or thought piece | Level 3 companion kit or article Agent Mode page | Closest to Every's pattern. Give public readers a setup prompt for their own agents. |
 | Internal long-form article | Level 2 sidecar or Level 3 companion kit | Useful when teams will ask agents to apply the idea to their work. |
-| Informational GitHub repo | Level 3 companion kit | The repo itself is the context artifact. Use README, claims, sources, prompts, workflows, and review docs. |
+| Informational GitHub repo | Level 3 companion kit | The repo itself is the context artifact. Use README, one instruction file, claims, prompts, workflows, and review docs; keep sources available for evidence and freshness questions. |
 | Implementation repo with important docs | `docs/meta/agent-mode/` | Keep root `AGENTS.md` for coding. Put context Agent Mode under docs. |
 | Docs site or internal field guide | Agent Mode page plus sticky/nav `Agent` affordance | Make the agent layer reachable from the UI, not only from the repo tree. |
 | PDF, deck, or proposal | `.agent.md` sidecar | Include a page map, claim map, source/freshness table, objections, and prompts. |

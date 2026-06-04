@@ -45,7 +45,7 @@ Use this for informational repos, docs repos, public source packs, and article c
 ```text
 repo-name-agent-mode/
   README.md
-  agent-instructions.md
+  AGENTS.md or agent-instructions.md
   claims.md
   prompts/
     starter-prompts.md
@@ -65,7 +65,7 @@ repo-name-agent-mode/
 - a copy-paste setup prompt;
 - the first response the reader's agent should return.
 
-Use `agent-instructions.md` unless the repo itself is intentionally an agent-facing companion surface. Use `AGENTS.md` when it helps agents operate inside the companion repo, but do not confuse it with coding-agent instructions for implementation repos.
+Use one instruction file per companion. For a standalone git companion repo, prefer `AGENTS.md` so coding and research agents find the operating frame immediately. For a companion folder copied into another repo, use `agent-instructions.md` so it does not collide with the host repo's root coding contract. Do not ship both for the same surface.
 
 The first-run path should usually mirror Every's bounded companion route: README, agent instructions, claims, starter prompts, objection prompts, and workflow examples. Source maps and deeper source folders should stay available without becoming the first response.
 
@@ -126,6 +126,8 @@ Do not call the whole repo Agent Mode just because agents can code in it. Agent 
 If live values live outside markdown, route agents to the live source instead of copying unstable values into the companion kit. Assume the intended agents can reach that source (an internal repo assumes internal readers' agents have access). Only when they genuinely cannot — a credentialed system, or a public reader's agent — say so instead of falling back to stale markdown.
 
 Keep one canonical home for the setup prompt and read path. The `docs/meta/agent-mode/README.md` is the source of truth; if `web/agent-mode.html` also shows them, generate it from the README or have it point to the README. Do not maintain two hand-edited copies — they drift.
+
+Keep the read-first path short: repo README, docs index, `claims.md`, starter prompts, objection prompts, and review boundaries. Route to `sources.md` only when the reader asks for evidence, citations, freshness, or source work, unless the first task is explicitly an evidence audit.
 
 ## Frontend Discovery Affordance
 
@@ -266,7 +268,7 @@ article-page/
 
 article-agent-mode/
   README.md
-  agent-instructions.md
+  AGENTS.md or agent-instructions.md
   claims.md
   prompts/
   workflows.md

@@ -4,6 +4,8 @@
 
 - Human PDF:
 - Intended readers / agents:
+- Access assumed:
+- Exposure (public / internal / private):
 - Read first:
 - Read only for deeper evidence:
 - Private or excluded context:
@@ -42,6 +44,8 @@ Start by giving me:
 | Source | Status | Last checked | Notes |
 |---|---|---|---|
 
+Route unstable current-state values to their live source. Keep citations and quotes inside the exposure boundary named above.
+
 ## Prompt Routes
 
 ### Understand
@@ -57,3 +61,6 @@ Start by giving me:
 ## Objections And Open Questions
 
 ## Review Boundaries
+
+- Shared context updates are proposals until approved.
+- Do not copy private, customer, commercial, or approval-gated source text outside the named exposure boundary.

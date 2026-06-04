@@ -51,15 +51,20 @@
         <li><code>docs/INDEX.md</code></li>
         <li><code>docs/meta/agent-mode/README.md</code></li>
         <li><code>docs/meta/agent-mode/claims.md</code></li>
-        <li><code>docs/meta/agent-mode/sources.md</code></li>
-        <li><code>docs/meta/agent-mode/prompts/</code></li>
+        <li><code>docs/meta/agent-mode/prompts/starter-prompts.md</code></li>
+        <li><code>docs/meta/agent-mode/prompts/objections-and-responses.md</code></li>
         <li><code>docs/meta/agent-mode/review.md</code></li>
       </ol>
+      <p>Read <code>docs/meta/agent-mode/sources.md</code> only for evidence, citations, freshness, source work, or current-state routes.</p>
       <h2>Setup Prompt</h2>
       <div class="prompt">
         <pre id="setup-prompt">You are helping me read and use this repo's context.
 
-Use docs/meta/agent-mode/ as your operating frame. Do not answer from the repo tree alone, and do not treat root AGENTS.md as the whole context layer.
+Use docs/meta/agent-mode/ as your operating frame. Do not answer from the repo tree alone, and do not treat root AGENTS.md as the whole context layer. Start with the repo README, docs index, claims, prompts, objections, and review boundaries.
+
+Read docs/meta/agent-mode/sources.md only when I ask for evidence, citations, freshness, source work, or a current-state route.
+
+If you cannot access the repo or the live systems named by the kit, say so and tell me the smallest set of files or exports to paste. Do not guess current-state values.
 
 Start by giving me:
 1. the cleanest version of what this repo is for;

@@ -6,6 +6,8 @@ Use this as `document-name.agent.md` when the main document should stay clean.
 
 - Human source:
 - Intended readers / agents:
+- Access assumed:
+- Exposure (public / internal / private):
 - Approved context surfaces:
 - Private or excluded surfaces:
 - Read-first files:
@@ -20,6 +22,8 @@ Use this Agent Mode sidecar as your operating frame:
 [sidecar path or URL]
 
 Start with the human source and this sidecar. Do not answer from the human source alone. Use the sidecar to understand the claims, evidence, objections, workflow routes, and review criteria.
+
+If you cannot access the human source or sidecar, say so and tell me the smallest sections to paste. Do not guess from memory.
 
 Start by giving me:
 1. the cleanest version of the core claim;
@@ -40,6 +44,8 @@ Start by giving me:
 
 | Source | Status | Last checked | Notes |
 |---|---|---|---|
+
+Route unstable current-state values to their live source. Do not copy private, customer, commercial, or approval-gated source text outside the exposure boundary named above.
 
 ## Prompt Routes
 

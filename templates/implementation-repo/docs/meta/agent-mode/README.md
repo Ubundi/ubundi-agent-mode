@@ -10,10 +10,11 @@ This Agent Mode kit helps a reader's agent understand and use the repo's informa
 1. Repository README.
 2. Docs index:
 3. [claims.md](claims.md)
-4. [sources.md](sources.md)
-5. [prompts/starter-prompts.md](prompts/starter-prompts.md)
-6. [prompts/objections-and-responses.md](prompts/objections-and-responses.md)
-7. [review.md](review.md)
+4. [prompts/starter-prompts.md](prompts/starter-prompts.md)
+5. [prompts/objections-and-responses.md](prompts/objections-and-responses.md)
+6. [review.md](review.md)
+
+Read [sources.md](sources.md) only when the reader asks for evidence, citations, freshness, source work, or a current-state route.
 
 ## Copy Setup Prompt
 
@@ -24,7 +25,9 @@ You are helping me read and use this repo's context:
 Use the Agent Mode kit as your operating frame:
 docs/meta/agent-mode/
 
-Do not answer from the repo tree alone, and do not treat root AGENTS.md as the whole context layer. Start with the repo README, docs index, claims, sources, prompts, objections, and review boundaries.
+Do not answer from the repo tree alone, and do not treat root AGENTS.md as the whole context layer. Start with the repo README, docs index, claims, prompts, objections, and review boundaries. Read sources.md only when I ask for evidence, citations, freshness, source work, or a current-state route.
+
+If you cannot access the repo or the live systems named by the kit, say so and tell me the smallest set of files or exports to paste. Do not guess current-state values.
 
 Start by giving me:
 1. the cleanest version of what this repo is for;
@@ -63,3 +66,5 @@ Next prompt:
 ## Boundary
 
 Use live source systems for changing state. Do not copy unstable values into this kit when the repo has a live tracker, database, dashboard, or source-of-truth API.
+
+Keep this kit in the same exposure class as the repo or docs it describes. Internal details may guide internal answers, but customer, commercial, or approval-gated details must not cross into external-facing output without owner approval.

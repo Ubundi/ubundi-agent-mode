@@ -6,6 +6,8 @@
 - Author:
 - Published:
 - Intended audience:
+- Access assumed:
+- Exposure (public / internal / private):
 
 ## How To Use This
 
@@ -31,6 +33,8 @@ Use this Agent Mode companion as your operating frame:
 [Agent Mode URL or companion repo]
 
 Do not answer from the article alone. Start with the companion's thesis, claims, source notes, prompts, objections, and review criteria. Read the full article or sources only when the task needs deeper evidence.
+
+If you cannot access the companion or article, say so and tell me the smallest sections to paste. Do not guess.
 
 Start by giving me:
 1. the cleanest version of the article's thesis;
@@ -67,3 +71,7 @@ Put each route's runnable prompt in its own fenced block. When this page is rend
 ## Workflow Applications
 
 ## Review Criteria
+
+- A reader's agent gets a more source-aware answer than from the article alone.
+- Public, internal, private, customer, commercial, and approval-gated boundaries are honored.
+- Current-state claims name their freshness basis.

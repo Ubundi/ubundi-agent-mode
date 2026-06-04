@@ -23,6 +23,8 @@ Use [review.md](review.md) before publishing, updating shared context, or callin
 
 Read deeper source material only when the task calls for evidence work.
 
+If this kit becomes a standalone git companion repo, rename `agent-instructions.md` to `AGENTS.md` and update these links. If this kit stays inside another repo, keep `agent-instructions.md` so it does not replace the host repo's coding-agent `AGENTS.md`.
+
 ## Start Here
 
 | I want to... | Use this |
@@ -45,7 +47,7 @@ Use this Agent Mode companion as your source of operating context:
 
 If you can access the companion repo, folder, or document set directly, open it first. Start with only these files:
 - README.md
-- agent-instructions.md
+- agent-instructions.md (or AGENTS.md, if this is a standalone companion repo)
 - claims.md
 - prompts/starter-prompts.md
 - prompts/objections-and-responses.md

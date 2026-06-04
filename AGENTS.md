@@ -52,7 +52,7 @@ For implementation repos:
 For informational repos or article companions:
 
 - It is fine for the repo itself to be the Agent Mode surface.
-- Use `README.md`, `agent-instructions.md`, `claims.md`, `sources.md`, `prompts/`, `workflows.md`, and `review.md`.
+- Use `README.md`, one instruction file (`AGENTS.md` for a standalone git companion repo, `agent-instructions.md` for a companion folder), `claims.md`, `sources.md`, `prompts/`, `workflows.md`, and `review.md`.
 
 ## Privacy And Source Boundaries
 
