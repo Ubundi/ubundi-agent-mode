@@ -72,6 +72,22 @@ This companion should answer three practical questions:
 2. What should the agent inspect if the reader wants evidence or source work?
 3. What should the reader or agent do with it?
 
+## First Response Shape
+
+When a reader first asks for this artifact's context, answer in a fixed shape so the agent leads with the claim and surfaces uncertainty:
+
+```text
+Core claim:
+
+Most relevant read path:
+
+What is durable vs live:
+
+Likely stale or open:
+
+Next prompt:
+```
+
 ## What This Is Not
 
 This companion is not a mirror of the human artifact. It is a context interface for agents.

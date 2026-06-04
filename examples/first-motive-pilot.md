@@ -38,6 +38,18 @@ The fix is not to overload root `AGENTS.md`. The fix is to put the context compa
 
 If the repo has live state in a database, dashboard, tracker, Slack/canvas, or API, Agent Mode should route agents to the live source instead of copying unstable values into markdown.
 
+## Reference Implementation
+
+This pattern is realized end-to-end in an internal Ubundi implementation repo (First Motive). It is the canonical worked example — treat the templates here as the distilled version of what that repo proved. Patterns harvested back into these templates from it:
+
+- **Red-flags / stop-rules** in `review.md` (e.g. "answer quotes a cost or owner from markdown when a live source owns it → stop") — the strongest operational guard.
+- **Source-class table** in `sources.md` that splits canonical / reference / working / live sources and says what each owns.
+- **Durable-vs-live routing**: markdown owns durable facts, the live source owns current values, current-state questions route to the live source.
+- **Persistent `Agent` affordance** injected by the shared shell so Agent Mode is reachable while reading any page, not only from a home tile.
+- **Canonical-source comment** in `web/agent-mode.html` naming the markdown README as the source of truth, so the two copies of the setup prompt do not drift.
+
+The reference repo is internal: describe and adapt these patterns; do not copy its client names, costs, or commercial detail into public or shared outputs.
+
 ## Portable Use
 
 Use this pattern for any software repo whose docs carry important product, project, architecture, research, or source-pack context.

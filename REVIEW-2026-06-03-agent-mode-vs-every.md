@@ -1,6 +1,6 @@
 # Review: `ubundi-agent-mode` vs. the Every pattern it adapts
 
-**Reviewer:** Claude (Opus 4.8) · **Date:** 2026-06-03 · **Status:** untracked working note, not committed
+**Reviewer:** Claude (Opus 4.8) · **Date:** 2026-06-03 · **Re-checked:** 2026-06-04 · **Status:** untracked working note, not committed
 **Sources compared:** this repo · [EveryInc/after-automation-agent-mode](https://github.com/EveryInc/after-automation-agent-mode) · [Every: "After Automation"](https://every.to/p/after-automation) · Brain Dump originals (`Areas/Agent First/Company Agents/Operations/ubundi-agent-mode-standard.md`, `…-format-guide.md`) and the live company-agent operating notes in that folder.
 
 > AI-generated review. It's for you to internalize and act on, not to forward. If you share any of it, share the *intent* with it: "I had an agent compare our Agent Mode repo against the Every repo it's based on, and against our internal Brain Dump source docs."
@@ -10,6 +10,28 @@
 ## Verdict in one line
 
 As a **standard and setup guide** it's strong, well-bounded, and a genuine generalization of Every's pattern. As a **demonstration** it's incomplete: it ships the method and empty scaffolds but **not one finished Agent Mode layer a reader's agent can actually consume** — so the repo doesn't yet pass its own headline test.
+
+## Status re-check (2026-06-04)
+
+Findings re-verified against the current repo. The single most important finding is **still open**: the repo still does not dogfood itself. Two items resolved cleanly since the original review; the rest are open or partial.
+
+| # | Finding | Status | Evidence in current repo |
+|---|---|---|---|
+| ★ | Repo doesn't apply the pattern to itself | **Open** | No root `claims.md` / `prompts/` / objections / `review.md` for the standard. `README.md:11-18` is still spec-style routing, not a companion kit. |
+| P1-1 | Concreteness deficit (empty skeletons) | **Partial (backport applied 2026-06-04)** | Templates are no longer bare: red-flags stop-rules, source-class table, durable-vs-live routing, "First Response Shape", and the canonical-source comment were ported in from First Motive. The standard now points at First Motive as the canonical reference (`README.md` → Reference Implementation; `examples/first-motive-pilot.md`). Remaining gap: per-artifact claim *content* is still author-supplied, and the repo still isn't a Level 3 companion of itself (the ★ item). |
+| P1-2 | Evidence loop (list → reader picks → audit) | **Open** | `templates/companion-kit/prompts/starter-prompts.md:11-13` still has the *agent* choose the claim; the reader-picks-then-audit turn-taking is not encoded. |
+| P1-3 | Lost conceptual spine | **Partial** | The spine is named in `docs/every-pattern.md:61` (describing Every), but not restored as Ubundi's own one-line anchor in `README.md` / `docs/standard.md:9`. |
+| P1-4 | Correct but dry | **Open** | Tone unchanged; reads as spec, not invitation. |
+| Priv | First Motive naming / leakage call | **Resolved** | `examples/first-motive-pilot.md` was genericized to a pattern doc — no D1/web-projection/architecture specifics remain, only the project name. New `docs/standard.md:38-46` "Audience, Access, and Exposure" + failure modes (`:213-217`) now govern this deliberately. |
+| Nit | Two overlapping rollout docs | **Open** | `docs/rollout-guide.md` and `docs/ubundi-rollout-map.md` both still carry priority order + impl-repo pattern + rollout list. |
+| Nit | Triple attribution | **Open** | `docs/every-pattern.md`, `sources/every-after-automation.md`, `sources/README.md` all still restate "inspired by Every, adapt-not-copy." |
+| Nit | Naming waffle (`agent-instructions.md` vs `AGENTS.md`) | **Open** | Still no single stated default + one exception. |
+| Nit | Dangling `INDEX.md` reference | **Partial** | `…/agent-mode/README.md:11` softened to a blank "Docs index:" line, but `templates/implementation-repo/web/agent-mode.html:37` still hard-references `docs/INDEX.md` with no stub in the template tree. |
+| Nit | No LICENSE / contribution norm | **Open** | No `LICENSE` file present; public setup prompt still implies travel. |
+
+**Resolved since original review:** the audience/access/exposure gap (now an explicit standard section, encoding the Part 2 lesson backward into the standard) and the First Motive leakage call (example genericized).
+
+**Not re-verified this pass:** Part 2 items 4–5 and the smaller notes live in the separate `FirstMotive/first-motive` repo, outside `ubundi-agent-mode`. They were not re-inspected here.
 
 ## The single most important finding
 
@@ -102,6 +124,19 @@ Everything else (merge the rollout docs, the First Motive naming call, the nits)
 **This is the worked example the standard repo was missing — and it's good.** It's the strongest evidence that the standard actually works, because the hardest part (durable-markdown vs live-D1) is handled cleanly and the boundaries are real and First-Motive-specific, not generic. After author feedback (it's an internal repo where readers' agents have access), the only real gaps are mechanical: a **non-persistent frontend affordance** and a **duplicated setup prompt** that can drift. The structure is sound.
 
 > Note the nice loop: in Part 1 my #1 fix for the standard repo was "ship one filled example." It exists here. The standard repo should literally point at this as the canonical reference implementation.
+
+## Status re-check (2026-06-04)
+
+Re-verified against branch `feat/agent-mode-companion-kit` (commit `6645265`, "add Agent Mode companion kit and apply review fixes") in `FirstMotive/first-motive`. The two real gaps (4 and the setup-prompt drift) are now fixed; item 5 stays intentionally deferred.
+
+| # | Finding | Status | Evidence on branch |
+|---|---|---|---|
+| 1–3 | Private-repo fallback / external-agent / exposure | **Withdrawn (unchanged)** | Already withdrawn after author feedback. The kit now states the internal/external access split explicitly and adds an "Exposure boundary (wording flagged for human review)" callout in `docs/meta/agent-mode/README.md`. |
+| 4 | Frontend affordance not persistent | **Resolved** | `web/nav.js` `buildAgentButton()` injects a `position: fixed` Agent pill (bottom-right, accessible name "Open Agent Mode", reduced-motion + mobile-drawer aware) on every page, hidden only on the Agent Mode page itself; styled via `.fm-shell__agent` in `web/styles.css`. This is exactly the standard's "small, sticky, always reachable while reading." |
+| 5 | No `workflows.md` | **Open (by design)** | Still absent; "Apply to a role or workflow" still folds into `prompts/starter-prompts.md`. Consistent with the implementation-repo template — acceptable per the original review. Add once there are real recurring First Motive workflows to encode. |
+| Note | Setup-prompt drift risk | **Resolved (canonical named)** | `web/agent-mode.html:51-55` now carries a `CANONICAL SOURCE: docs/meta/agent-mode/README.md … do not let the two silently diverge` comment. Not auto-generated, but a canonical is declared — one of the two fixes offered. The standard repo also added a matching failure mode. |
+| Note | Objections = reference vs starter = run | **Partial** | File intros + the README prompt-routes table distinguish them functionally (objections "pressure-test the story"; starter-prompts "use these prompts after reading…"). No single explicit one-liner, but the split is effectively clear. |
+| Note | Harvest patterns back into the standard | **Resolved (2026-06-04)** | Backport applied: the red-flags / stop-rules list (both `review.md` templates), source-class table + durable-vs-live routing (`sources.md`), the persistent-affordance and canonical-source-comment patterns, and "First Response Shape" are now in the `ubundi-agent-mode` templates, with the proven set documented in `examples/first-motive-pilot.md`. |
 
 ## What it gets right
 

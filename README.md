@@ -79,7 +79,11 @@ Start by giving me:
 | [templates/article-agent-mode.md](templates/article-agent-mode.md) | Article Agent Mode page template. |
 | [checklists/agent-mode-readiness.md](checklists/agent-mode-readiness.md) | Review checklist before calling something Agent Mode ready. |
 | [sources/](sources) | Source notes and attribution. |
-| [examples/](examples) | Applied patterns and examples. |
+| [examples/](examples) | Applied patterns and the reference implementation pointer. |
+
+## Reference Implementation
+
+An internal Ubundi implementation repo (First Motive) applies this standard end-to-end and is the canonical worked example. The templates here are the distilled, source-safe version of the patterns it proved — red-flags stop-rules, the source-class table, durable-vs-live routing, the persistent `Agent` affordance, and the canonical-source comment that keeps the markdown and web setup prompts in sync. See [examples/first-motive-pilot.md](examples/first-motive-pilot.md). The reference repo is internal: adapt its patterns, do not copy its private content.
 
 ## Source Basis
 

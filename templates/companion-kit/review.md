@@ -12,6 +12,16 @@ An answer using this companion should:
 - separate direct takeaways from proposed shared-context updates.
 - return a better, more source-aware answer than the human artifact alone would produce.
 
+## Red Flags (Stop And Re-Check)
+
+Concrete stop-rules are the most reliable guard. Replace these with the ones that fit the artifact, but keep them enforceable:
+
+- The answer is about to quote a cost, owner, status, count, date, or other unstable value from this companion when a live source owns that value → stop and route to the live source.
+- The answer defends the core claim instead of stating it plainly → stop and lead with the claim.
+- The answer cites no source or freshness boundary for a current-state assertion → stop and check sources.
+- The answer reproduces a client name, cost, or commercial detail in output that leaves the approved boundary → stop and strip it.
+- The answer treats reference or working material as current truth without a canonical source pointing there → stop and downgrade it.
+
 ## Update Boundaries
 
 - Human artifact edits require owner review.

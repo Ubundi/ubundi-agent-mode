@@ -33,6 +33,33 @@ Start by giving me:
 4. one prompt I should run next.
 ```
 
+## Read Only When Needed
+
+Keep the read-first path short and push everything else here, so the agent reaches for these only on demand:
+
+| Need | Read |
+|---|---|
+| Live current-state values | live tracker / database / dashboard / API |
+| Deeper evidence or citations | sources.md, then the cited docs |
+| Provenance / prior material | reference or archive docs |
+| Implementation detail | the relevant code or schema |
+
+## First Response Shape
+
+When a reader first asks for this repo's context, answer in a fixed shape:
+
+```text
+Core claim:
+
+Most relevant read path:
+
+What is durable vs live:
+
+Likely stale or open:
+
+Next prompt:
+```
+
 ## Boundary
 
 Use live source systems for changing state. Do not copy unstable values into this kit when the repo has a live tracker, database, dashboard, or source-of-truth API.
