@@ -24,3 +24,11 @@ What could go wrong if we applied this artifact too aggressively? Name the priva
 ```text
 Which assumptions in this artifact are most likely to become stale? For each, name the source that would verify or falsify it.
 ```
+
+## Red-Team Prompt (Independent Objection)
+
+```text
+Do not reuse any objection already listed in this companion. Find a failure mode it has not named — a way the core claim could be wrong, a missing source, an unverified current-state value, or a context the kit does not cover. Name it, say what evidence would confirm it, and what would refute it.
+```
+
+Use this to test whether the companion produces independent skepticism or only recites its own caveats. An answer that can only restate the listed objections has not been pressure-tested.

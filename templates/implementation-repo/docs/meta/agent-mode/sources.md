@@ -13,7 +13,7 @@ Use this file after the reader asks for evidence, citations, freshness, source w
 
 ## Live State
 
-Use live systems for changing state:
+Use live systems for changing state. Fetch the source and quote a fetched value (count, row, status, timestamp) as proof of liveness — citing the endpoint is not evidence it was read.
 
 - Dashboard:
 - Database/API:

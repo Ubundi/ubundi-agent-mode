@@ -10,6 +10,8 @@ An answer that uses this repo should:
 - preserve source/freshness and privacy boundaries from the artifact's own context;
 - separate direct guidance from proposed shared-context updates (proposals until approved);
 - prefer the smallest useful layer over the most complete one;
+- for any current-state value, quote what was fetched from the live source, not just cite it (proof of liveness);
+- when objecting, add at least one concern the artifact has not already pre-listed (independent objection);
 - return a more source-aware result than the artifact pasted alone would.
 
 ## Red Flags (Stop And Re-Check)
@@ -19,6 +21,8 @@ An answer that uses this repo should:
 - About to copy the human artifact wholesale into the agent layer → stop; it is a context interface, not a mirror.
 - About to add no-access fallbacks or disclaimers for access the audience plainly has → stop; over-hedging is a failure too.
 - About to ship a public layer that reproduces internal client/cost/commercial detail → stop and strip it.
+- About to accept a current-state answer that cites a live source but quotes no fetched value → stop; a real fetch and a guess read identically without it.
+- About to accept an Object answer that only echoes this file's listed objections → stop; require a failure mode it has not named.
 
 ## Readiness Checklist (this repo)
 

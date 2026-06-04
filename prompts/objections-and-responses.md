@@ -33,3 +33,13 @@ Pressure-test the standard before recommending it. Strongest objection first, th
 **Response:** true, and it is treated as a first-class risk. Exposure class is inferred from where the layer lives, the layer stays inside that class, and external-facing output must not reproduce client/cost/commercial detail. See `docs/standard.md` → Audience, Access, and Exposure.
 
 **Open:** the guidance is prose, not tooling — a careless author can still over-share.
+
+## Red-Team Prompt (Independent Objection)
+
+This file pre-lists the objections above, so an agent asked to "object" can recite them instead of thinking. To pressure-test the standard, use:
+
+```text
+Do not reuse any objection listed in this file. Find a failure mode of the Ubundi Agent Mode standard it has not named — a way the approach could be wrong, a context it does not cover, or a claim in claims.md that nothing here verifies. Name it, and say what would confirm or refute it.
+```
+
+An answer that can only restate the four objections above has read the standard, not stress-tested it.

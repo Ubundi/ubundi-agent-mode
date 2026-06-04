@@ -17,6 +17,7 @@ Use this before calling an artifact Agent Mode ready.
 
 - [ ] The intended agents and their access are inferred from the surface (e.g. internal repo -> internal readers whose agents have repo access). The layer assumes that access rather than caveating it.
 - [ ] Current-state routes are reachable by the intended agents. Where they genuinely are not (public surface, or a credentialed system the reader's agent cannot call), the layer says so.
+- [ ] Current-state routes require proof of liveness: the answer must quote a value fetched from the live source (count, row, status, timestamp), not merely cite the endpoint. Citing a source is not evidence it was read.
 - [ ] The surface is classified public, internal, or private; the layer stays in that class and constrains only what crosses into external-facing output.
 - [ ] Public or external-reaching setup prompts include a fallback for inaccessible sources. (Optional for a strictly internal surface where access is assured.)
 - [ ] The setup prompt has one canonical home; any duplicate (e.g. a web page) is generated from it or points to it, so they cannot drift.
@@ -30,6 +31,7 @@ Use this before calling an artifact Agent Mode ready.
 - [ ] Object route exists.
 - [ ] At least one prompt asks the agent to inspect the reader's real context when available.
 - [ ] At least one prompt asks for the strongest objection or stale assumption.
+- [ ] A red-team prompt forbids reusing the layer's pre-listed objections and asks for a failure mode it has not already named (independent objection).
 
 ## Artifact Fit
 

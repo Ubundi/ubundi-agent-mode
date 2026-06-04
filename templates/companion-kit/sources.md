@@ -25,7 +25,7 @@ Sources that should not be used, copied, quoted, or exposed unless the responsib
 
 ## Freshness Rules
 
-- Current-state claims need source verification.
+- Current-state claims need source verification, and the answer must quote the fetched value (count, row, status, timestamp) as proof of liveness — citing the source is not evidence it was read.
 - Stale or blocked sources must be named.
 - Do not copy sensitive source text into shared outputs.
 - If sources conflict, name the conflict before giving a confident answer.

@@ -166,9 +166,9 @@ Each Agent Mode surface should support at least these four routes:
 | Route | Human Question | Agent Job |
 |---|---|---|
 | Understand | What is the cleanest version of this? | Extract claims, decisions, affected owners, and current implications. |
-| Evidence | What supports this, and what is uncertain? | Check source links, freshness, confidence, missing evidence, and strongest unresolved question. |
+| Evidence | What supports this, and what is uncertain? | Check source links, freshness, confidence, missing evidence, and strongest unresolved question. For any current-state value, fetch the live source and show proof of liveness (below). |
 | Apply | What should change in my work? | Produce role-specific tasks, doc updates, context deltas, and workflow changes. |
-| Object | What might be wrong or risky? | Steelman objections, name failure modes, and propose review/eval criteria. |
+| Object | What might be wrong or risky? | Steelman objections, name failure modes, and propose review/eval criteria. Add at least one concern the layer has not already pre-listed (independent objection, below). |
 
 For Ubundi, add role-specific routes when useful:
 
@@ -177,6 +177,20 @@ For Ubundi, add role-specific routes when useful:
 - Research mode: claims to verify, source gaps, confidence, and follow-up sources.
 - Work mode: artifact to create, destination surface, acceptance criteria, verification.
 - Personal-agent mode: what changes for the owner's private tasks/context, with no outward sharing unless approved.
+
+## Two Rules That Make Routes Verifiable
+
+Two failure modes survive an otherwise good Agent Mode layer because a faked answer and a real one look identical. Both rules force the agent to leave evidence, so a human can tell the difference.
+
+### Proof Of Liveness
+
+A current-state answer must show a concrete value fetched from the live source — a count, a row, a status, a timestamp, a named line item — not just cite the endpoint, dashboard, or tracker. Citing the source proves the agent *knew where to look*; quoting a fetched value proves it *actually looked*. An agent that reconstructs a plausible live state from stale markdown produces an answer indistinguishable from a real fetch unless the layer demands the evidence.
+
+This is why the routing rule "answer current-state from the live source" is not enough on its own. Pair every live-source route with a proof-of-liveness requirement, and make the absence of a fetched value a stop-rule in `review.md`.
+
+### Independent Objection
+
+The objections file primes the agent with pre-listed objections, so an Object answer can be recital — the layer's own skepticism reflected back — rather than independent judgment. Require the Object route to surface at least one failure mode the layer has not already named, and provide a red-team prompt that explicitly forbids reusing the listed objections. This tests whether the layer produces critical thinking or only recall. A kit that can only return its own caveats has not been pressure-tested; it has been read aloud.
 
 ## Agent Use Rule
 
@@ -203,6 +217,8 @@ Before treating a document as Agent Mode ready, check:
 - Does the first-run path avoid forcing the agent to read all sources before the reader has a concrete question?
 - Does it include understand, evidence, apply, and object prompts?
 - Does it name privacy, customer, commercial, or approval boundaries?
+- For current-state values, does the layer require proof of liveness — a fetched value, not just a cited source?
+- Does the Object route ask for at least one failure mode beyond the layer's own pre-listed objections?
 - Would the agent produce better context than if it only saw the human artifact?
 - Is the Agent Mode layer smaller and more navigable than the full artifact?
 - In implementation repos, does root `AGENTS.md` stay separate from the context layer?
@@ -222,6 +238,8 @@ Avoid:
 - ignoring the surface's audience, access, and exposure — or the opposite, hedging for access the audience plainly has;
 - shipping a public or external-reaching setup prompt with no fallback for when the agent cannot reach the source;
 - routing current-state questions to a live source the intended agents genuinely cannot reach, without saying so;
+- accepting a current-state answer that cites a live source but quotes no fetched value, so a real fetch and a fabricated one look identical;
+- treating the Object route as satisfied when the agent only recites the layer's own pre-listed objections instead of finding a new one;
 - duplicating the setup prompt across markdown and a web page so the two drift;
 - showing prompts on a frontend that a reader has to hand-select instead of copy with one click;
 - calling generic summaries "Agent Mode."
